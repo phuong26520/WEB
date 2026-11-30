@@ -14,6 +14,8 @@ function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, a
   let stopping = false;
   let reconnectTimer;
   let lastLiveState = { state: 'checking', viewer_count: null };
+  let ttsVps = true;
+  const DIRECT_TTS_EVENTS = new Set(['chat', 'follow', 'gift', 'member', 'social_join', 'share']);
   const likes = new Map(), donors = new Set(), ranks = new Map(), speechNames = new Map();
   const identity = user => String(user?.userId || user?.uniqueId || user?.nickname || '').trim();
   const chatUsername = user => String(user?.uniqueId || user?.unique_id || user?.username || user?.userName || user?.user_name || '').trim().replace(/^@/, '').toLowerCase();
@@ -68,6 +70,14 @@ function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, a
   const sendAudioEvent = async (type, data) => {
     if (!audioTts || !data?.tts_text) { sendRelay(type, data); return; }
     if (!String(data.tts_text).trim()) { sendRelay(type, data); return; }
+    if (!ttsVps && DIRECT_TTS_EVENTS.has(data.event)) {
+      delete data.audio_url;
+      data.audio_mixed = false;
+      delete data.audio_effect;
+      say(`Audio MP3 skipped event=${data.event} mode=direct_tts`);
+      sendRelay(type, data);
+      return;
+    }
     try {
       const effect = data.event === 'gift'
         ? (Math.random() < 0.5 ? 'gift_coin.mp3' : 'gift_kiss.mp3')
@@ -186,7 +196,7 @@ function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, a
     });
     relay.addEventListener('message', event => {
       say('Relay:', event.data);
-      try { const message = JSON.parse(event.data); if (message.type === 'ready') { relayReady = true; while (pendingRelayMessages.length) relay.send(pendingRelayMessages.shift()); sendLiveState(lastLiveState); } } catch {}
+      try { const message = JSON.parse(event.data); if (message.type === 'ready') { relayReady = true; while (pendingRelayMessages.length) relay.send(pendingRelayMessages.shift()); sendLiveState(lastLiveState); } else if (message.type === 'audio_mode' && message.account_id === accountId) { ttsVps = message.tts_vps !== false; say(`Audio mode account=${accountId} tts_vps=${ttsVps}`); } } catch {}
     });
     relay.addEventListener('error', () => say('Relay connection error'));
     relay.addEventListener('close', () => { if (!stopping) setTimeout(connectRelay, 5000); });
@@ -474,7 +484,7 @@ function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, a
   const retryTikTok = (delay = 30000) => { if (!stopping && !reconnectTimer) reconnectTimer = setTimeout(() => { reconnectTimer = null; connectTikTok(); }, delay); };
   const stop = async () => { stopping = true; clearTimeout(reconnectTimer); relay?.close(); await connection?.disconnect?.(); };
 
-  if (!username || !accountId || !relayUrl || !producerToken) throw new Error('Missing TIKTOK_USERNAME, LIVE_ACCOUNT_ID, RELAY_URL or LIVE_PRODUCER_TOKEN');
+  if (!username || !accountId || !relayUrl) throw new Error('Missing TIKTOK_USERNAME, LIVE_ACCOUNT_ID or RELAY_URL');
   connectRelay();
   try {
     const module = require('tiktok-live-connector');

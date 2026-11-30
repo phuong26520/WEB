@@ -18,11 +18,12 @@ function createLiveRelay({ producerToken, deviceToken, maxRecent = 100, onMonito
   const authenticate = (client, message) => {
     const token = message.role === 'producer' ? producerToken : deviceToken;
     const monitor = message.role === 'monitor';
-    if (monitor && message.subscribe_username) { client.role = 'monitor'; client.accountId = String(message.subscribe_username).replace(/^@/, '').trim(); if (!client.accountId) return false; send(client, { type: 'ready', role: 'monitor', account_id: client.accountId }); onMonitorSubscribe(client.accountId); const state = liveStates.get(client.accountId); if (state) send(client, { type: 'live_state', data: state }); return true; }
-    if ((!monitor && (!token || message.token !== token)) || !['producer', 'device', 'monitor'].includes(message.role) || !message.account_id) return false;
-    client.role = message.role; client.accountId = message.account_id;
+    if (monitor && message.subscribe_username) { client.role = 'monitor'; client.accountId = String(message.subscribe_username).replace(/^@/, '').trim(); client.ttsVps = message.tts_vps !== false; if (!client.accountId) return false; send(client, { type: 'ready', role: 'monitor', account_id: client.accountId, tts_vps: client.ttsVps }); for (const producer of clients) if (producer.role === 'producer' && producer.accountId === client.accountId) send(producer, { type: 'audio_mode', account_id: client.accountId, tts_vps: client.ttsVps }); onMonitorSubscribe(client.accountId); const state = liveStates.get(client.accountId); if (state) send(client, { type: 'live_state', data: state }); return true; }
+    if ((!monitor && message.role !== 'producer' && (!token || message.token !== token)) || !['producer', 'device', 'monitor'].includes(message.role) || !message.account_id) return false;
+    client.role = message.role; client.accountId = String(message.account_id).replace(/^@/, '').trim(); client.ttsVps = message.tts_vps !== false;
     if (client.role === 'producer') {
       client.source = message.source === 'exe' ? 'exe' : 'vps';
+      client.ttsVps = message.tts_vps !== false;
       client.producerId = String(message.producer_id || `${client.source}-${client.accountId}`);
       const existing = producerLeases.get(client.accountId);
       if (existing && existing !== client) { send(client, { type: 'error', code: 'PRODUCER_ALREADY_ACTIVE', message: 'Another producer is active for this account' }); return false; }
@@ -59,7 +60,8 @@ function createLiveRelay({ producerToken, deviceToken, maxRecent = 100, onMonito
         let message; try { message = JSON.parse(payload.toString('utf8')); } catch { send(client, { type: 'error', message: 'Invalid JSON' }); continue; }
         if (message.type === 'auth') { if (!authenticate(client, message)) { send(client, { type: 'error', message: 'Authentication failed' }); socket.end(); return; } }
         else if ((message.type === 'event' || message.type === 'live_state') && client.role === 'producer' && message.data?.account_id === client.accountId) {
-          const event = { ...message.data, source: client.source || 'vps', producer_id: client.producerId || '', event_id: message.data.event_id || crypto.randomUUID(), created_at: message.data.created_at || new Date().toISOString() };
+            const event = { ...message.data, source: client.source || 'vps', producer_id: client.producerId || '', event_id: message.data.event_id || crypto.randomUUID(), created_at: message.data.created_at || new Date().toISOString() };
+          event.tts_vps = client.ttsVps !== false;
           if (message.type === 'live_state') liveStates.set(event.account_id, event);
           for (const device of clients) if ((device.role === 'device' || device.role === 'monitor') && device.accountId === event.account_id) send(device, { type: message.type, data: event });
           send(client, { type: 'ack', event_id: event.event_id });
