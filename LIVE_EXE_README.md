@@ -4,9 +4,10 @@ EXE chạy thư viện TikTok Live trên máy người dùng và gửi event v�
 
 ## Chạy thử bằng Node.js
 
-1. Sao chép `live-exe-config.example.json` thành `live-exe-config.json`.
-2. Điền `account`, `host_name` và `producer_token` do máy chủ cấp.
-3. Chạy `npm.cmd run start:exe`.
+1. Sao chep live-exe-config.example.json thanh live-exe-config.json.
+2. Dien account la username TikTok can theo doi.
+3. Cap LIVE_PRODUCER_TOKEN qua bien moi truong truoc khi chay. Relay VPS co dinh la wss://henkeo.net/live/ws. Token xac thuc phai duoc cap qua bien moi truong, khong ghi vao file cau hinh.
+4. Chay npm.cmd run start:exe.
 
 EXE dùng `producer_id` riêng và relay chỉ cho một producer hoạt động trên mỗi tài khoản. Khi VPS đã có connector cho cùng tài khoản, EXE sẽ bị từ chối với `PRODUCER_ALREADY_ACTIVE`.
 

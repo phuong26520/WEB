@@ -16,8 +16,8 @@ const readConfig = () => {
 const config = readConfig();
 const normalize = value => String(value || '').trim().replace(/^@/, '').toLowerCase();
 const account = normalize(process.env.TIKTOK_USERNAME || config.account);
-const relayUrl = String(process.env.LIVE_RELAY_URL || config.relay_url || 'wss://henkeo.net/live/ws').trim();
-const producerToken = String(process.env.LIVE_PRODUCER_TOKEN || config.producer_token || '').trim();
+const relayUrl = String(process.env.LIVE_RELAY_URL || 'wss://henkeo.net/live/ws').trim();
+const producerToken = String(process.env.LIVE_PRODUCER_TOKEN || '').trim();
 const producerId = String(config.producer_id || process.env.LIVE_PRODUCER_ID || `exe-${crypto.randomUUID()}`).trim();
 const hostName = String(process.env.LIVE_HOST_NAME || config.host_name || '').trim();
 
