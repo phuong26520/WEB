@@ -9,7 +9,7 @@ const configPath = process.env.LIVE_EXE_CONFIG || path.join(process.cwd(), 'live
 const readConfig = () => {
   try { return JSON.parse(fs.readFileSync(configPath, 'utf8')); }
   catch {
-    try { fs.writeFileSync(configPath, JSON.stringify({ account: '', host_name: '', relay_url: 'wss://henkeo.net/live/ws', producer_token: '', producer_id: `exe-${crypto.randomUUID()}` }, null, 2), 'utf8'); } catch {}
+    try { fs.writeFileSync(configPath, JSON.stringify({ account: '' }, null, 2), 'utf8'); } catch {}
     return {};
   }
 };
@@ -22,7 +22,7 @@ const producerId = String(config.producer_id || process.env.LIVE_PRODUCER_ID || 
 const hostName = String(process.env.LIVE_HOST_NAME || config.host_name || '').trim();
 
 const stopForConfig = () => {
-  console.error(`EXE_CONFIG_ERROR: hãy điền account và producer_token trong ${configPath}, rồi mở lại EXE.`);
+  console.error(`EXE_CONFIG_ERROR: hãy điền account trong ${configPath}; LIVE_PRODUCER_TOKEN phải được cấp qua biến môi trường.`);
   if (process.stdin.isTTY && process.stdout.isTTY) {
     process.stdout.write('Nhấn Enter để đóng cửa sổ...');
     try { fs.readSync(0, Buffer.alloc(1), 0, 1, null); } catch {}
