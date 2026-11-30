@@ -476,7 +476,15 @@ function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, a
 
   if (!username || !accountId || !relayUrl || !producerToken) throw new Error('Missing TIKTOK_USERNAME, LIVE_ACCOUNT_ID, RELAY_URL or LIVE_PRODUCER_TOKEN');
   connectRelay();
-  import('tiktok-live-connector').then(module => { TikTokLiveConnection = module.TikTokLiveConnection; WebcastEvent = module.WebcastEvent; ControlEvent = module.ControlEvent; connectTikTok(); }).catch(error => log.error('[TikTok LIVE] Library load failed:', error));
+  try {
+    const module = require('tiktok-live-connector');
+    TikTokLiveConnection = module.TikTokLiveConnection;
+    WebcastEvent = module.WebcastEvent;
+    ControlEvent = module.ControlEvent;
+    connectTikTok();
+  } catch (requireError) {
+    import('tiktok-live-connector').then(module => { TikTokLiveConnection = module.TikTokLiveConnection; WebcastEvent = module.WebcastEvent; ControlEvent = module.ControlEvent; connectTikTok(); }).catch(error => log.error('[TikTok LIVE] Library load failed:', error));
+  }
   return { stop };
 }
 
