@@ -21,15 +21,16 @@ const producerToken = String(process.env.LIVE_PRODUCER_TOKEN || '').trim();
 const producerId = String(config.producer_id || process.env.LIVE_PRODUCER_ID || `exe-${crypto.randomUUID()}`).trim();
 const hostName = String(process.env.LIVE_HOST_NAME || config.host_name || '').trim();
 
-const stopForConfig = () => {
-  console.error(`EXE_CONFIG_ERROR: hãy điền account trong ${configPath}; LIVE_PRODUCER_TOKEN phải được cấp qua biến môi trường.`);
+const stopForConfig = reason => {
+  console.error(`EXE_CONFIG_ERROR: ${reason}`);
   if (process.stdin.isTTY && process.stdout.isTTY) {
     process.stdout.write('Nhấn Enter để đóng cửa sổ...');
     try { fs.readSync(0, Buffer.alloc(1), 0, 1, null); } catch {}
   }
   process.exit(2);
 };
-if (!account || !producerToken) stopForConfig();
+if (!account) stopForConfig(`hãy điền account trong ${configPath}.`);
+if (!producerToken) stopForConfig('thiếu LIVE_PRODUCER_TOKEN. Hãy chạy EXE từ terminal sau khi đặt biến môi trường token do VPS cấp.');
 
 console.log(`[LIVE EXE] account=@${account} host=${hostName || '(chưa đặt)'} relay=${relayUrl}`);
 console.log('[LIVE EXE] mode=TikTok connector only; TTS/audio xử lý trên VPS');
