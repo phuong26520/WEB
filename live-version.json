@@ -5,8 +5,8 @@
   "release_id": "live-2.6-026",
   "release_note": "Blue overlay text, live size controls and scrollable logs",
   "apk_url": "https://henkeo.net/live/downloads/live.apk",
-  "apk_sha256": "44af01711f8d9ec6edc0fbc6744f787b842936713754c8bdd431191efec9970c",
-  "apk_size": 4607196,
+  "apk_sha256": "a999fe8089f601defe5e3134fa8e8c8cdba937b5228df50e55878b162e1f445d",
+  "apk_size": 4875490,
   "uploaded_at": null,
   "upload_status": "STAGED_LOCAL_NOT_UPLOADED"
 }
