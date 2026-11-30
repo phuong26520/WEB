@@ -1,0 +1,7 @@
+{
+  "account": "your_tiktok_username",
+  "host_name": "Tên chủ phòng",
+  "relay_url": "wss://henkeo.net/live/ws",
+  "producer_token": "điền-token-producer-do-chủ-server-cấp",
+  "producer_id": "máy-1-account-your_tiktok_username"
+}

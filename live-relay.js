@@ -9,6 +9,7 @@ function frame(text) {
 
 function createLiveRelay({ producerToken, deviceToken, maxRecent = 100, onMonitorSubscribe = () => {}, onQuickAction = async (_accountId, text) => ({}) } = {}) {
   const clients = new Set();
+  const producerLeases = new Map();
   const recent = [];
   const liveStates = new Map();
   const send = (client, value) => { if (!client.closed) client.socket.write(frame(JSON.stringify(value))); };
@@ -20,6 +21,13 @@ function createLiveRelay({ producerToken, deviceToken, maxRecent = 100, onMonito
     if (monitor && message.subscribe_username) { client.role = 'monitor'; client.accountId = String(message.subscribe_username).replace(/^@/, '').trim(); if (!client.accountId) return false; send(client, { type: 'ready', role: 'monitor', account_id: client.accountId }); onMonitorSubscribe(client.accountId); const state = liveStates.get(client.accountId); if (state) send(client, { type: 'live_state', data: state }); return true; }
     if ((!monitor && (!token || message.token !== token)) || !['producer', 'device', 'monitor'].includes(message.role) || !message.account_id) return false;
     client.role = message.role; client.accountId = message.account_id;
+    if (client.role === 'producer') {
+      client.source = message.source === 'exe' ? 'exe' : 'vps';
+      client.producerId = String(message.producer_id || `${client.source}-${client.accountId}`);
+      const existing = producerLeases.get(client.accountId);
+      if (existing && existing !== client) { send(client, { type: 'error', code: 'PRODUCER_ALREADY_ACTIVE', message: 'Another producer is active for this account' }); return false; }
+      producerLeases.set(client.accountId, client);
+    }
     send(client, { type: 'ready', role: client.role, account_id: client.accountId });
     if (client.role === 'device' || client.role === 'monitor') {
       const state = liveStates.get(client.accountId);
@@ -35,7 +43,7 @@ function createLiveRelay({ producerToken, deviceToken, maxRecent = 100, onMonito
     const accept = crypto.createHash('sha1').update(key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
     socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ' + accept + '\r\n\r\n');
     const client = { socket, role: null, accountId: null, closed: false, buffer: Buffer.alloc(0) }; clients.add(client);
-    const close = () => { if (!client.closed) { client.closed = true; clients.delete(client); } };
+    const close = () => { if (!client.closed) { client.closed = true; clients.delete(client); if (producerLeases.get(client.accountId) === client) producerLeases.delete(client.accountId); } };
     socket.on('close', close); socket.on('error', close);
     socket.on('data', chunk => {
       client.buffer = Buffer.concat([client.buffer, chunk]);
@@ -51,7 +59,7 @@ function createLiveRelay({ producerToken, deviceToken, maxRecent = 100, onMonito
         let message; try { message = JSON.parse(payload.toString('utf8')); } catch { send(client, { type: 'error', message: 'Invalid JSON' }); continue; }
         if (message.type === 'auth') { if (!authenticate(client, message)) { send(client, { type: 'error', message: 'Authentication failed' }); socket.end(); return; } }
         else if ((message.type === 'event' || message.type === 'live_state') && client.role === 'producer' && message.data?.account_id === client.accountId) {
-          const event = { ...message.data, event_id: message.data.event_id || crypto.randomUUID(), created_at: message.data.created_at || new Date().toISOString() };
+          const event = { ...message.data, source: client.source || 'vps', producer_id: client.producerId || '', event_id: message.data.event_id || crypto.randomUUID(), created_at: message.data.created_at || new Date().toISOString() };
           if (message.type === 'live_state') liveStates.set(event.account_id, event);
           for (const device of clients) if ((device.role === 'device' || device.role === 'monitor') && device.accountId === event.account_id) send(device, { type: message.type, data: event });
           send(client, { type: 'ack', event_id: event.event_id });

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const WebSocket = globalThis.WebSocket;
 
-function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, audioTts, audioBaseUrl = 'https://henkeo.net', log = console }) {
+function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, audioTts, audioBaseUrl = 'https://henkeo.net', source = 'vps', producerId = '', log = console }) {
   let TikTokLiveConnection;
   let WebcastEvent;
   let ControlEvent;
@@ -182,7 +182,7 @@ function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, a
     relay = new WebSocket(relayUrl);
     relay.addEventListener('open', () => {
       say('Relay connected');
-      relay.send(JSON.stringify({ type: 'auth', role: 'producer', account_id: accountId, token: producerToken }));
+      relay.send(JSON.stringify({ type: 'auth', role: 'producer', account_id: accountId, token: producerToken, source, producer_id: producerId || `${source}-${accountId}` }));
     });
     relay.addEventListener('message', event => {
       say('Relay:', event.data);

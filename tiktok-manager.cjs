@@ -1,7 +1,7 @@
 'use strict';
 const { startTikTokLiveBridge } = require('./tiktok-live-bridge.cjs');
 
-function createTikTokManager({ relayUrl, producerToken, audioTts, audioBaseUrl, maxUsers = 20, log = console } = {}) {
+function createTikTokManager({ relayUrl, producerToken, audioTts, audioBaseUrl, source = 'vps', maxUsers = 20, log = console } = {}) {
   const bridges = new Map();
   const normalize = value => String(value || '').trim().replace(/^@/, '').toLowerCase();
   const ensure = username => {
@@ -10,7 +10,7 @@ function createTikTokManager({ relayUrl, producerToken, audioTts, audioBaseUrl, 
     if (bridges.has(accountId)) { log.log(`[TikTok manager] reuse connector @${accountId}; monitor joined existing stream`); return true; }
     if (bridges.size >= maxUsers) { log.warn(`[TikTok manager] limit ${maxUsers} reached; cannot subscribe @${accountId}`); return false; }
     try {
-      const bridge = startTikTokLiveBridge({ username: accountId, accountId, relayUrl, producerToken, audioTts, audioBaseUrl, log });
+      const bridge = startTikTokLiveBridge({ username: accountId, accountId, relayUrl, producerToken, audioTts, audioBaseUrl, source, producerId: `${source}-${accountId}`, log });
       bridges.set(accountId, bridge);
       log.log(`[TikTok manager] subscribed @${accountId} (${bridges.size}/${maxUsers})`);
       return true;
