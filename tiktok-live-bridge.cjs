@@ -39,6 +39,9 @@ function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, a
   let persistedSpeechNames = {};
   try { persistedSpeechNames = JSON.parse(fs.readFileSync(speechCachePath, 'utf8')); } catch {}
   const knownSpeechNames = new Map([['DORAMI', 'Đô ra mi'], ['PHUONG', 'Phương'], ['NGUYEN', 'Nguyễn'], ['THAI NGHIEM TUC', 'Thái Nghiêm Túc']]);
+  const giftNameMap = new Map([['ROSE', 'hoa hồng'], ['TIKTOK UNIVERSE', 'vũ trụ TikTok'], ['FINGER HEART', 'trái tim ngón tay'], ['HEART ME', 'trái tim'], ['DOLPHIN', 'cá heo']]);
+  const normalizeGiftKey = value => String(value || '').trim().toUpperCase().replace(/\s+/g, ' ');
+  const normalizeGiftName = (raw, giftId) => { const original = String(raw || '').trim(); const idKey = String(giftId || '').trim(); const byId = idKey ? ({'5655': 'hoa hồng'}[idKey]) : null; const mapped = byId || giftNameMap.get(normalizeGiftKey(original)); return { original, normalized: mapped || (original && /[À-ỹ]/.test(original) ? original : 'món quà') }; };
   const speechName = raw => {
     const original = String(raw || '').trim().replace(/^@+/, '');
     if (!original || containsBannedTerm(original)) { if (original) say('USERNAME_BLOCKED', JSON.stringify({ original })); return 'một người xem'; }
@@ -263,7 +266,7 @@ function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, a
       : kind === 'member' ? pendingBatches.member.splice(0, pendingBatches.member.length > 7 ? 4 : Math.min(2, pendingBatches.member.length))
       : takeNamedBatch(kind);
     if (!items.length) return;
-    const names = items.map(item => speechName(userName(item))).filter(Boolean);
+    const names = items.map(item => { const raw = userName(item); if (raw === 'một người xem') say(`SHARE_ACTOR_MISSING kind=${kind} payload=${JSON.stringify(item?.user || {})}`); return speechName(raw); }).filter(Boolean);
     const text = kind === 'member'
       ? `Chào mừng ${names.join(', ')} đã tham gia phiên live`
       : kind === 'chat'
@@ -271,7 +274,7 @@ function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, a
         : kind === 'follow'
           ? `Cảm ơn ${names.join(', ')} đã follow`
           : kind === 'share'
-            ? `Cảm ơn ${names.join(', ')} đã chia sẻ live của Đô ra mi`
+            ? `Cảm ơn ${names.join(', ')} đã chia sẻ live`
             : `${names.join(', ')} đã thả tim`;
     if (!text) return;
     await sendAudioEvent('event', { event: kind, priority: kind === 'like' ? 0 : kind === 'member' ? 80 : 10, display_name: names.join(', '), message: text, tts_text: text, batch_count: items.length, batched: true, username: identity(items[0].user), created_at: new Date().toISOString() });
@@ -362,7 +365,10 @@ function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, a
     const emoteList = Array.isArray(data?.emoteList) ? data.emoteList : (Array.isArray(data?.emotes) ? data.emotes : []);
     const emoteIds = emoteList.map(item => String(item?.emoteId || item?.id || '').trim()).filter(Boolean);
     const emoteUrls = emoteList.map(item => String(item?.url || item?.imageUrl || item?.image?.url || '').trim()).filter(value => /^https?:\/\//i.test(value));
-    const giftName = event === 'gift' ? [data.gift?.name, data.giftDetails?.giftName, data.extendedGiftInfo?.name].map(value => typeof value === 'string' ? value.trim() : '').find(value => value && !/^\d+$/.test(value)) : undefined;
+    const giftId = event === 'gift' ? data.giftId ?? data.gift?.id ?? data.giftDetails?.giftId : undefined;
+    const giftRawName = event === 'gift' ? [data.gift?.name, data.giftDetails?.giftName, data.extendedGiftInfo?.name].map(value => typeof value === 'string' ? value.trim() : '').find(value => value && !/^\d+$/.test(value)) : undefined;
+    const giftInfo = event === 'gift' ? normalizeGiftName(giftRawName, giftId) : { original: '', normalized: '' };
+    if (event === 'gift') say(`GIFT_NAME_NORMALIZED id=${giftId || 'unknown'} original=${JSON.stringify(giftInfo.original)} normalized=${JSON.stringify(giftInfo.normalized)}`);
     let message = `${name} đã có hoạt động`;
     let ttsText = message;
     if (event === 'member' || event === 'social_join') { message = `${name} đã vào LIVE`; ttsText = `Chào mừng ${spokenName} đã vào live`; }
@@ -372,13 +378,13 @@ function startTikTokLiveBridge({ username, accountId, relayUrl, producerToken, a
     if (event === 'chat') { const chat = formatChatText(name, rawComment); message = chat.message; ttsText = chat.ttsText; if (!rawComment) say('Chat event không có nội dung:', JSON.stringify(data)); }
     if (event === 'gift') {
       const count = Number(data.repeatCount) > 0 ? data.repeatCount : 1;
-      message = `${name} đã tặng ${count} ${giftName || 'món quà'}`;
-      ttsText = `Cảm ơn ${name} đã tặng ${count} ${giftName || 'món quà'}`;
+      message = `${name} đã tặng ${count} ${giftInfo.normalized}`;
+      ttsText = `Cảm ơn ${name} đã tặng ${count} ${giftInfo.normalized}`;
     }
     const capturedAt = new Date().toISOString();
     const iconCandidates = data?.giftDetails?.giftImage?.url || data?.giftDetails?.giftImage?.urls || data?.giftDetails?.icon?.url || [];
     const giftIconUrl = Array.isArray(iconCandidates) ? iconCandidates[0] : String(iconCandidates || '');
-    await sendAudioEvent('event', { event, priority, gifter_rank: rank, username: data?.user?.uniqueId || '', display_name: name, message, tts_text: ttsText, comment: event === 'chat' ? comment : undefined, gift_name: event === 'gift' ? giftName || 'món quà' : undefined, gift_count: data.repeatCount, giftId: event === 'gift' ? data.giftId ?? data.gift?.id ?? data.giftDetails?.giftId : undefined, gift_icon_url: event === 'gift' && /^https?:\/\//i.test(giftIconUrl) ? giftIconUrl : undefined, emote_ids: emoteIds, emote_urls: emoteUrls, captured_at: capturedAt, created_at: capturedAt });
+    await sendAudioEvent('event', { event, priority, gifter_rank: rank, username: data?.user?.uniqueId || '', display_name: name, message, tts_text: ttsText, comment: event === 'chat' ? comment : undefined, gift_name: event === 'gift' ? giftInfo.normalized : undefined, gift_name_original: event === 'gift' ? giftInfo.original : undefined, gift_count: data.repeatCount, giftId, gift_icon_url: event === 'gift' && /^https?:\/\//i.test(giftIconUrl) ? giftIconUrl : undefined, emote_ids: emoteIds, emote_urls: emoteUrls, captured_at: capturedAt, created_at: capturedAt });
   };
 
   const connectTikTok = async () => {
