@@ -7,7 +7,7 @@ function frame(text) {
   const h = Buffer.alloc(10); h[0] = 0x81; h[1] = 127; h.writeBigUInt64BE(BigInt(payload.length), 2); return Buffer.concat([h, payload]);
 }
 
-function createLiveRelay({ producerToken, deviceToken, maxRecent = 100, onMonitorSubscribe = () => {}, onQuickAction = async (_accountId, text) => ({}) } = {}) {
+function createLiveRelay({ producerToken, deviceToken, maxRecent = 100, onMonitorSubscribe = () => {}, onProducerTakeover = () => {}, onQuickAction = async (_accountId, text) => ({}) } = {}) {
   const clients = new Set();
   const producerLeases = new Map();
   const recent = [];
@@ -26,7 +26,11 @@ function createLiveRelay({ producerToken, deviceToken, maxRecent = 100, onMonito
       client.ttsVps = message.tts_vps !== false;
       client.producerId = String(message.producer_id || `${client.source}-${client.accountId}`);
       const existing = producerLeases.get(client.accountId);
-      if (existing && existing !== client) { send(client, { type: 'error', code: 'PRODUCER_ALREADY_ACTIVE', message: 'Another producer is active for this account' }); return false; }
+      if (existing && existing !== client) {
+        if (client.source !== 'exe') { send(client, { type: 'error', code: 'PRODUCER_ALREADY_ACTIVE', message: 'Another producer is active for this account' }); return false; }
+        try { onProducerTakeover(client.accountId, existing.source || 'vps'); } catch {}
+        try { existing.socket.end(); } catch {}
+      }
       producerLeases.set(client.accountId, client);
     }
     send(client, { type: 'ready', role: client.role, account_id: client.accountId });
