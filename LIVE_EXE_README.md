@@ -10,6 +10,8 @@ EXE chạy thư viện TikTok Live trên máy người dùng và gửi event v�
 
 EXE dùng `producer_id` riêng và relay chỉ cho một producer hoạt động trên mỗi tài khoản. Khi VPS đã có connector cho cùng tài khoản, EXE sẽ bị từ chối với `PRODUCER_ALREADY_ACTIVE`.
 
-## Đóng gói Windows
+## Bản Windows EXE
 
-Mã connector hiện chạy bằng Node.js. Khi chuẩn bị phát hành file `.exe`, đóng gói `exe-live-bridge.cjs` cùng các file runtime của project bằng công cụ đóng gói Node đã được kiểm duyệt. Không đưa `producer_token` cố định vào file phát hành. Token phải nằm trong file cấu hình cục bộ hoặc biến môi trường.
+Repository có sẵn `live-exe.exe`. Đặt `live-exe-config.json` cạnh file EXE rồi chạy `run-live-exe.cmd` hoặc chạy trực tiếp `live-exe.exe`. Không đưa `producer_token` cố định vào file phát hành. Token phải nằm trong file cấu hình cục bộ hoặc biến môi trường.
+
+Binary được bundle cả thư viện TikTok Live. Nếu build lại, tạo bundle CommonJS trước rồi mới đóng gói bằng pkg để hỗ trợ thư viện ESM.
