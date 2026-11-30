@@ -1,0 +1,12 @@
+{
+  "app_id": "com.example.tiktokalerts",
+  "version_code": 25,
+  "version_name": "2.5",
+  "release_id": "live-2.5-025",
+  "release_note": "Fix real landscape rotation and compact overlay controls",
+  "apk_url": "https://henkeo.net/live/downloads/live.apk",
+  "apk_sha256": "5a45bfb5fce7667a6c6f10b8955d8a52af84664d2384bdeaf80ef79066e2fa35",
+  "apk_size": 4598372,
+  "uploaded_at": null,
+  "upload_status": "STAGED_LOCAL_NOT_UPLOADED"
+}

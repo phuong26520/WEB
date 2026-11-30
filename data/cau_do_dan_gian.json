@@ -1,0 +1,1118 @@
+[
+  {
+    "id": 1,
+    "category": "con_vat",
+    "question": "Con gì tám cẳng hai càng, chẳng đi mà lại bò ngang cả ngày?",
+    "answer": "Con cua"
+  },
+  {
+    "id": 2,
+    "category": "con_vat",
+    "question": "Con gì ăn cỏ, đầu có hai sừng, lỗ mũi buộc thừng, kéo cày rất giỏi?",
+    "answer": "Con trâu"
+  },
+  {
+    "id": 3,
+    "category": "con_vat",
+    "question": "Con gì đuôi ngắn tai dài, mắt hồng lông mượt, có tài chạy nhanh?",
+    "answer": "Con thỏ"
+  },
+  {
+    "id": 4,
+    "category": "con_vat",
+    "question": "Thường nằm đầu hè, giữ nhà cho chủ, người lạ nó sủa, người quen nó mừng. Là con gì?",
+    "answer": "Con chó"
+  },
+  {
+    "id": 5,
+    "category": "con_vat",
+    "question": "Con gì mào đỏ, gáy ò ó o, từ sáng tinh mơ, gọi người thức giấc?",
+    "answer": "Con gà trống"
+  },
+  {
+    "id": 6,
+    "category": "con_vat",
+    "question": "Con gì chân ngắn, mà lại có màng, mỏ bẹt màu vàng, hay kêu cạp cạp?",
+    "answer": "Con vịt"
+  },
+  {
+    "id": 7,
+    "category": "con_vat",
+    "question": "Bốn cột tứ trụ, người ngự lên trên, gươm bạc hai bên, chầu vua thượng đế. Là con gì?",
+    "answer": "Con voi"
+  },
+  {
+    "id": 8,
+    "category": "con_vat",
+    "question": "Con gì không có chân mà vẫn leo núi?",
+    "answer": "Con rắn"
+  },
+  {
+    "id": 9,
+    "category": "con_vat",
+    "question": "Miệng bò mà không phải miệng bò. Là con gì?",
+    "answer": "Con ốc sên"
+  },
+  {
+    "id": 10,
+    "category": "con_vat",
+    "question": "Ngày thì ngủ treo ngược, đêm thì bay đi kiếm mồi. Là con gì?",
+    "answer": "Con dơi"
+  },
+  {
+    "id": 11,
+    "category": "con_vat",
+    "question": "Lưng đầy gai nhọn, sống ở trong rừng, đêm đến kiếm ăn, ngày thì cuộn tròn?",
+    "answer": "Con nhím"
+  },
+  {
+    "id": 12,
+    "category": "con_vat",
+    "question": "Con gì có vằn, săn mồi rất giỏi, là chúa sơn lâm?",
+    "answer": "Con hổ (cọp)"
+  },
+  {
+    "id": 13,
+    "category": "con_vat",
+    "question": "Da sần sùi, tính hay la cà, nhảy xuống ao tắm, hát bài ộp ộp?",
+    "answer": "Con ếch"
+  },
+  {
+    "id": 14,
+    "category": "con_vat",
+    "question": "Con gì bé tí, chăm chỉ tha mồi, xây tổ khắp nơi, sống thành xã hội?",
+    "answer": "Con kiến"
+  },
+  {
+    "id": 15,
+    "category": "con_vat",
+    "question": "Bé bằng hạt đỗ, đi võng đi dù. Là con gì?",
+    "answer": "Con ruồi"
+  },
+  {
+    "id": 16,
+    "category": "con_vat",
+    "question": "Con gì không vú mà nuôi con?",
+    "answer": "Con gà mái"
+  },
+  {
+    "id": 17,
+    "category": "con_vat",
+    "question": "Tên con vật gì nghe đã thấy giàu sang?",
+    "answer": "Con công"
+  },
+  {
+    "id": 18,
+    "category": "con_vat",
+    "question": "Suốt đời đi với học sinh, sách vở, bút mực thân hình nhỏ nhoi?",
+    "answer": "Con chữ"
+  },
+  {
+    "id": 19,
+    "category": "con_vat",
+    "question": "Bốn chân mà chỉ có một đuôi, ăn no lại nằm, chẳng làm việc chi?",
+    "answer": "Con lợn (heo)"
+  },
+  {
+    "id": 20,
+    "category": "con_vat",
+    "question": "Con gì hai mắt trong veo, thích nằm sưởi nắng, thích trèo cây cau?",
+    "answer": "Con mèo"
+  },
+  {
+    "id": 21,
+    "category": "con_vat",
+    "question": "Thân em bé nhỏ tí ti, bụng mang ngọc sáng, bay đi khắp trời?",
+    "answer": "Con đom đóm"
+  },
+  {
+    "id": 22,
+    "category": "con_vat",
+    "question": "Con gì có cổ dài nhất?",
+    "answer": "Con hươu cao cổ"
+  },
+  {
+    "id": 23,
+    "category": "con_vat",
+    "question": "Sống dưới nước, thở bằng mang, có vảy lấp lánh, bơi lượn nhẹ nhàng?",
+    "answer": "Con cá"
+  },
+  {
+    "id": 24,
+    "category": "con_vat",
+    "question": "Con gì khi đi cũng đứng, khi đứng cũng đứng, khi nằm cũng đứng?",
+    "answer": "Con ngựa"
+  },
+  {
+    "id": 25,
+    "category": "con_vat",
+    "question": "Con gì hai cánh mà không biết bay, chỉ thích chạy nhảy trên đồng cỏ xanh?",
+    "answer": "Con đà điểu"
+  },
+  {
+    "id": 26,
+    "category": "con_vat",
+    "question": "Vừa bằng quả mướp, ăn cướp cả làng. Là con gì?",
+    "answer": "Con chuột"
+  },
+  {
+    "id": 27,
+    "category": "con_vat",
+    "question": "Con gì chỉ ăn tre, trúc, mắt đen như gấu, thân hình mập tròn?",
+    "answer": "Con gấu trúc"
+  },
+  {
+    "id": 28,
+    "category": "con_vat",
+    "question": "Áo sặc sỡ, múa lượn la đà, hút mật hoa thơm, làm đẹp cho đời?",
+    "answer": "Con bướm"
+  },
+  {
+    "id": 29,
+    "category": "con_vat",
+    "question": "Con gì chân có màng, bơi lội giỏi giang, đẻ trứng trên cạn?",
+    "answer": "Con rùa"
+  },
+  {
+    "id": 30,
+    "category": "con_vat",
+    "question": "Con gì kêu 'be be', lông trắng như bông, cho ta len dệt áo?",
+    "answer": "Con cừu"
+  },
+  {
+    "id": 31,
+    "category": "con_vat",
+    "question": "Con gì kêu 'chít chít', hay rúc trong nhà, sợ mèo và sợ bẫy?",
+    "answer": "Con chuột"
+  },
+  {
+    "id": 32,
+    "category": "con_vat",
+    "question": "Con gì có cái vòi dài, tai to như quạt, sống ở châu Phi?",
+    "answer": "Con voi"
+  },
+  {
+    "id": 33,
+    "category": "con_vat",
+    "question": "Con gì có bướu trên lưng, đi qua sa mạc không cần uống nước?",
+    "answer": "Con lạc đà"
+  },
+  {
+    "id": 34,
+    "category": "con_vat",
+    "question": "Con gì có túi trước bụng để đựng con?",
+    "answer": "Con chuột túi (Kangaroo)"
+  },
+  {
+    "id": 35,
+    "category": "con_vat",
+    "question": "Con gì có bộ lông xù, mùa đông ngủ suốt, không cần ăn uống?",
+    "answer": "Con gấu"
+  },
+  {
+    "id": 36,
+    "category": "con_vat",
+    "question": "Con gì tám vòi như tám tay, phun mực đen ngòm khi gặp nguy?",
+    "answer": "Con bạch tuộc"
+  },
+  {
+    "id": 37,
+    "category": "con_vat",
+    "question": "Con gì sống ở biển sâu, to như quả núi, phun nước lên trời?",
+    "answer": "Con cá voi"
+  },
+  {
+    "id": 38,
+    "category": "con_vat",
+    "question": "Con gì thay đổi màu da, để lẩn trốn kẻ thù tài tình?",
+    "answer": "Con tắc kè hoa"
+  },
+  {
+    "id": 39,
+    "category": "con_vat",
+    "question": "Con gì không cánh, không chân, chỉ có một thân, trườn đi khắp nơi?",
+    "answer": "Con giun"
+  },
+  {
+    "id": 40,
+    "category": "con_vat",
+    "question": "Con gì hút máu người, thân hình dẹp lép, sống nhờ ao tù?",
+    "answer": "Con đỉa"
+  },
+  {
+    "id": 41,
+    "category": "con_vat",
+    "question": "Con gì miệng rộng, mắt lồi, hay nằm ở bờ sông chờ mồi?",
+    "answer": "Con cá sấu"
+  },
+  {
+    "id": 42,
+    "category": "con_vat",
+    "question": "Con gì có bộ lông dày, sống ở Bắc Cực, thích ăn cá hồi?",
+    "answer": "Gấu Bắc Cực"
+  },
+  {
+    "id": 43,
+    "category": "con_vat",
+    "question": "Con gì chuyên bắt muỗi, bốn cánh trong suốt, bay lượn vờn vờn?",
+    "answer": "Con chuồn chuồn"
+  },
+  {
+    "id": 44,
+    "category": "con_vat",
+    "question": "Con gì nhỏ bé, xây tổ trên cây, hót líu lo cả ngày?",
+    "answer": "Con chim"
+  },
+  {
+    "id": 45,
+    "category": "con_vat",
+    "question": "Con gì có bộ râu dài, thích ăn cá và hay kêu 'meo meo'?",
+    "answer": "Con mèo"
+  },
+  {
+    "id": 46,
+    "category": "con_vat",
+    "question": "Con gì sống thành đàn, bay về phương Nam tránh rét?",
+    "answer": "Chim di trú"
+  },
+  {
+    "id": 47,
+    "category": "con_vat",
+    "question": "Con gì có mai rất cứng, đi lại chậm chạp?",
+    "answer": "Con rùa"
+  },
+  {
+    "id": 48,
+    "category": "con_vat",
+    "question": "Con gì có nọc độc ở đuôi, sống trong sa mạc?",
+    "answer": "Con bọ cạp"
+  },
+  {
+    "id": 49,
+    "category": "con_vat",
+    "question": "Con gì hay bắt chước tiếng người?",
+    "answer": "Con vẹt"
+  },
+  {
+    "id": 50,
+    "category": "con_vat",
+    "question": "Con gì thân dài, nhiều chân, trông như con rết?",
+    "answer": "Con rết"
+  },
+  {
+    "id": 51,
+    "category": "cay_coi_hoa_qua",
+    "question": "Con gì sống dưới đáy biển, thân hình gai góc, có 5 cánh tay?",
+    "answer": "Con sao biển"
+  },
+  {
+    "id": 52,
+    "category": "cay_coi_hoa_qua",
+    "question": "Da cóc mà bọc bột lọc, bột lọc mà bọc hòn than. Là quả gì?",
+    "answer": "Quả nhãn"
+  },
+  {
+    "id": 53,
+    "category": "cay_coi_hoa_qua",
+    "question": "Thân em trắng nõn nà, đầu đội nón xanh. Là cây gì?",
+    "answer": "Cây giá đỗ"
+  },
+  {
+    "id": 54,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cũng gọi là hạt, nhưng chẳng nảy mầm, rơi vãi khắp sân, đêm hè lấp lánh?",
+    "answer": "Hạt mưa"
+  },
+  {
+    "id": 55,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì vỏ nhiều gai, ruột vàng như nghệ, ăn vào ngọt thơm?",
+    "answer": "Quả mít"
+  },
+  {
+    "id": 56,
+    "category": "cay_coi_hoa_qua",
+    "question": "Thân cằn cỗi, lá khẳng khiu, đông về lột áo, hè lại xanh um?",
+    "answer": "Cây bàng"
+  },
+  {
+    "id": 57,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì tên gọi như kim loại quý, vỏ xanh ruột đỏ, mát lạnh ngày hè?",
+    "answer": "Quả dưa hấu"
+  },
+  {
+    "id": 58,
+    "category": "cay_coi_hoa_qua",
+    "question": "Hoa gì nở trên cành, rồi rơi xuống đất nuôi mình?",
+    "answer": "Hoa lạc (đậu phộng)"
+  },
+  {
+    "id": 59,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cây gì không cành, chỉ có một thân, lá như lược thưa?",
+    "answer": "Cây cau"
+  },
+  {
+    "id": 60,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì có mắt xung quanh, chín vàng thơm phức, ai ăn cũng khen?",
+    "answer": "Quả dứa (thơm)"
+  },
+  {
+    "id": 61,
+    "category": "cay_coi_hoa_qua",
+    "question": "Tên một loài hoa, lại là tên một con sông?",
+    "answer": "Hoa Hồng"
+  },
+  {
+    "id": 62,
+    "category": "cay_coi_hoa_qua",
+    "question": "Vốn dòng ái quốc, một dạ trung trinh, hè về đỏ rực, sân trường chúng em?",
+    "answer": "Hoa phượng"
+  },
+  {
+    "id": 63,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cây gì lá tựa con dao, quả tựa con trâu, sống trên đồi núi?",
+    "answer": "Cây dứa dại"
+  },
+  {
+    "id": 64,
+    "category": "cay_coi_hoa_qua",
+    "question": "Thân tròn nhiều đốt, lá tựa gươm đao, ruột đặc ngọt ngào?",
+    "answer": "Cây mía"
+  },
+  {
+    "id": 65,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cây gì thân cao, lá to như quạt, cho bóng mát rượi, quả kết thành buồng?",
+    "answer": "Cây cọ"
+  },
+  {
+    "id": 66,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì nhiều mắt, không có lông mày, chín vàng thơm lừng, xếp thành một nải?",
+    "answer": "Quả chuối"
+  },
+  {
+    "id": 67,
+    "category": "cay_coi_hoa_qua",
+    "question": "Lá thì trên mây, củ thì dưới đất. Là cây gì?",
+    "answer": "Cây khoai lang"
+  },
+  {
+    "id": 68,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cây gì không lá không hoa, mà ai cũng gọi là bà cụ non?",
+    "answer": "Cây xương rồng"
+  },
+  {
+    "id": 69,
+    "category": "cay_coi_hoa_qua",
+    "question": "Hoa gì chỉ nở về đêm, hương thơm ngan ngát, trắng tinh dịu dàng?",
+    "answer": "Hoa quỳnh"
+  },
+  {
+    "id": 70,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì tên gọi chẳng thơm, ăn vào lại khiến người ta ngại gần?",
+    "answer": "Quả sầu riêng"
+  },
+  {
+    "id": 71,
+    "category": "cay_coi_hoa_qua",
+    "question": "Củ gì đo đỏ, thỏ rất thích ăn?",
+    "answer": "Củ cà rốt"
+  },
+  {
+    "id": 72,
+    "category": "cay_coi_hoa_qua",
+    "question": "Lá thì cuộn tròn, bọc lấy thân mình, càng vào càng trắng?",
+    "answer": "Cây bắp cải"
+  },
+  {
+    "id": 73,
+    "category": "cay_coi_hoa_qua",
+    "question": "Hoa gì tên gọi như mặt trời?",
+    "answer": "Hoa hướng dương"
+  },
+  {
+    "id": 74,
+    "category": "cay_coi_hoa_qua",
+    "question": "Gần bùn mà chẳng hôi tanh mùi bùn. Là hoa gì?",
+    "answer": "Hoa sen"
+  },
+  {
+    "id": 75,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì có vỏ màu nâu, ruột trắng, nước ngọt mát lành?",
+    "answer": "Quả dừa"
+  },
+  {
+    "id": 76,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cây gì mà lại có răng, không nhai không nói, không ăn bao giờ?",
+    "answer": "Cây lược"
+  },
+  {
+    "id": 77,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì có vỏ xanh rì, ruột chia năm múi, nấu canh chua ngon?",
+    "answer": "Quả khế"
+  },
+  {
+    "id": 78,
+    "category": "cay_coi_hoa_qua",
+    "question": "Hoa gì báo hiệu xuân về, nở vàng rực rỡ khắp miền Nam ta?",
+    "answer": "Hoa mai"
+  },
+  {
+    "id": 79,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cây gì một mẹ, sinh được vạn con, con nào con nấy, áo quần xác xơ?",
+    "answer": "Cây chuối"
+  },
+  {
+    "id": 80,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì tên gọi thật kiêu sa, vừa là quả ăn, vừa là đồ chơi?",
+    "answer": "Quả bóng"
+  },
+  {
+    "id": 81,
+    "category": "cay_coi_hoa_qua",
+    "question": "Củ gì mặc áo nhiều lớp, càng bóc càng cay xè mắt?",
+    "answer": "Củ hành"
+  },
+  {
+    "id": 82,
+    "category": "cay_coi_hoa_qua",
+    "question": "Hoa gì báo hiệu học trò nghỉ hè?",
+    "answer": "Hoa phượng"
+  },
+  {
+    "id": 83,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì tên gọi như một loài chim?",
+    "answer": "Quả quạ"
+  },
+  {
+    "id": 84,
+    "category": "cay_coi_hoa_qua",
+    "question": "Lá xanh, bông trắng, lại chen nhụy vàng. Là hoa gì?",
+    "answer": "Hoa cúc"
+  },
+  {
+    "id": 85,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cây gì sinh ra đã bị trói?",
+    "answer": "Cây bó củi"
+  },
+  {
+    "id": 86,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì gai góc, béo ngậy bên trong, là vua các loại quả?",
+    "answer": "Quả sầu riêng"
+  },
+  {
+    "id": 87,
+    "category": "cay_coi_hoa_qua",
+    "question": "Hoa gì tên gọi là mười, chỉ nở khi nắng, tắt khi chiều tà?",
+    "answer": "Hoa mười giờ"
+  },
+  {
+    "id": 88,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cây gì xanh lá, quả tròn, vỏ có đốm trắng, ruột son rất mềm?",
+    "answer": "Cây đu đủ"
+  },
+  {
+    "id": 89,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cây gì nho nhỏ, hạt nó nuôi người, chín vàng khắp nơi, dân làng đi hái?",
+    "answer": "Cây lúa"
+  },
+  {
+    "id": 90,
+    "category": "cay_coi_hoa_qua",
+    "question": "Hoa gì màu tím, mọc thành từng chùm, rung rinh trong gió?",
+    "answer": "Hoa bằng lăng"
+  },
+  {
+    "id": 91,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì vỏ tím, ruột trắng ngà, ăn rất ngọt?",
+    "answer": "Quả măng cụt"
+  },
+  {
+    "id": 92,
+    "category": "cay_coi_hoa_qua",
+    "question": "Củ gì có tên mà không có họ?",
+    "answer": "Củ từ"
+  },
+  {
+    "id": 93,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì tên gọi như cái tai người?",
+    "answer": "Quả mộc nhĩ (nấm mèo)"
+  },
+  {
+    "id": 94,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cây gì chỉ có một lá?",
+    "answer": "Cây bài"
+  },
+  {
+    "id": 95,
+    "category": "cay_coi_hoa_qua",
+    "question": "Hoa gì nở trắng sân trường, hương thơm thoang thoảng vấn vương lòng người?",
+    "answer": "Hoa sữa"
+  },
+  {
+    "id": 96,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì tròn xoe, có nhiều múi, vị chua ngọt, nhiều vitamin C?",
+    "answer": "Quả cam"
+  },
+  {
+    "id": 97,
+    "category": "cay_coi_hoa_qua",
+    "question": "Cây gì mang họ của loài chim, quả nó nấu chè rất ngon?",
+    "answer": "Cây đậu xanh"
+  },
+  {
+    "id": 98,
+    "category": "cay_coi_hoa_qua",
+    "question": "Củ gì mọc dưới đất, ruột màu tím, nấu canh rất bùi?",
+    "answer": "Củ khoai sọ"
+  },
+  {
+    "id": 99,
+    "category": "cay_coi_hoa_qua",
+    "question": "Quả gì tên gọi rất hiền, nhưng ăn vào lại rất cay?",
+    "answer": "Quả ớt"
+  },
+  {
+    "id": 100,
+    "category": "cay_coi_hoa_qua",
+    "question": "Hoa gì tên gọi vừa sạch lại vừa thơm?",
+    "answer": "Hoa ly"
+  },
+  {
+    "id": 101,
+    "category": "do_vat",
+    "question": "Cây gì sống ở trên non, mùa đông lá rụng, mùa xuân đâm chồi?",
+    "answer": "Cây đào"
+  },
+  {
+    "id": 102,
+    "category": "do_vat",
+    "question": "Cái gì có nhiều răng mà không nhai được?",
+    "answer": "Cái lược"
+  },
+  {
+    "id": 103,
+    "category": "do_vat",
+    "question": "Cái gì có bốn chân mà không biết đi?",
+    "answer": "Cái bàn / Cái ghế"
+  },
+  {
+    "id": 104,
+    "category": "do_vat",
+    "question": "Cái gì càng lau càng ướt?",
+    "answer": "Cái khăn"
+  },
+  {
+    "id": 105,
+    "category": "do_vat",
+    "question": "Cái gì có mặt mà không có đầu, có số mà không có chữ?",
+    "answer": "Cái đồng hồ"
+  },
+  {
+    "id": 106,
+    "category": "do_vat",
+    "question": "Thân hình bằng sắt, nổi được trên sông, chở chú hải quân, tuần tra trên biển?",
+    "answer": "Tàu thủy"
+  },
+  {
+    "id": 107,
+    "category": "do_vat",
+    "question": "Miệng tròn, một mắt, không có chân tay, hễ ai động vào, kêu la inh ỏi?",
+    "answer": "Cái trống"
+  },
+  {
+    "id": 108,
+    "category": "do_vat",
+    "question": "Vừa bằng một gang, mà lang khắp nhà. Là cái gì?",
+    "answer": "Cái chổi"
+  },
+  {
+    "id": 109,
+    "category": "do_vat",
+    "question": "Ruột thì thẳng băng, tính hay làm bạn, với bạn học sinh, vẽ đường kẻ dọc?",
+    "answer": "Cây thước kẻ"
+  },
+  {
+    "id": 110,
+    "category": "do_vat",
+    "question": "Thân em nửa chuột nửa chim, ngày treo chân ngủ, tối tìm mồi bay?",
+    "answer": "Cái máy bay (chơi chữ: dơi -> bat -> bay)"
+  },
+  {
+    "id": 111,
+    "category": "do_vat",
+    "question": "Lỗ mũi em ở trên đầu, thân em ở dưới đất sâu muôn trùng?",
+    "answer": "Cái giếng"
+  },
+  {
+    "id": 112,
+    "category": "do_vat",
+    "question": "Mình rồng, đuôi phụng le te, mùa đông ấp trứng, mùa hè nở con?",
+    "answer": "Cái quạt giấy"
+  },
+  {
+    "id": 113,
+    "category": "do_vat",
+    "question": "Da trắng muốt, ruột trắng tinh, bạn của học sinh, là cái gì?",
+    "answer": "Viên phấn"
+  },
+  {
+    "id": 114,
+    "category": "do_vat",
+    "question": "Không phải bò, không phải trâu, uống nước ao sâu, lên cày ruộng cạn?",
+    "answer": "Cái bút mực"
+  },
+  {
+    "id": 115,
+    "category": "do_vat",
+    "question": "Cái gì có cổ mà không có miệng?",
+    "answer": "Cái áo"
+  },
+  {
+    "id": 116,
+    "category": "do_vat",
+    "question": "Có chân mà chẳng biết đi, có mặt phẳng lì cho bé ngồi lên?",
+    "answer": "Cái ghế"
+  },
+  {
+    "id": 117,
+    "category": "do_vat",
+    "question": "Thân tôi bằng sắt, đầu tôi bằng sừng, tôi có hai sừng, cắm sâu xuống đất?",
+    "answer": "Cái cày"
+  },
+  {
+    "id": 118,
+    "category": "do_vat",
+    "question": "Cái gì có lưỡi mà không có miệng?",
+    "answer": "Con dao"
+  },
+  {
+    "id": 119,
+    "category": "do_vat",
+    "question": "Cái gì có cánh mà không biết bay?",
+    "answer": "Cái quạt"
+  },
+  {
+    "id": 120,
+    "category": "do_vat",
+    "question": "Tôi có hàng trăm con mắt nhưng không thể nhìn thấy?",
+    "answer": "Cái rổ"
+  },
+  {
+    "id": 121,
+    "category": "do_vat",
+    "question": "Cái gì có đầu, có đuôi mà không có thân?",
+    "answer": "Cây cầu"
+  },
+  {
+    "id": 122,
+    "category": "do_vat",
+    "question": "Thân hình bằng gỗ, có bốn chân cao, mặt phẳng phiu phiu, bày cỗ lên trên?",
+    "answer": "Cái bàn"
+  },
+  {
+    "id": 123,
+    "category": "do_vat",
+    "question": "Có miệng mà chẳng nói chi, để cho người khác hít vào thở ra?",
+    "answer": "Cái khẩu trang"
+  },
+  {
+    "id": 124,
+    "category": "do_vat",
+    "question": "Cái gì hai tay ôm lấy một bụng?",
+    "answer": "Cái nồi"
+  },
+  {
+    "id": 125,
+    "category": "do_vat",
+    "question": "Có răng mà không có mồm, ăn cơm không biết, ăn rơm thì tài?",
+    "answer": "Cái bồ cào"
+  },
+  {
+    "id": 126,
+    "category": "do_vat",
+    "question": "Thân tre lá cũng bằng tre, đông về cởi áo hè mặc áo vô?",
+    "answer": "Cây nêu ngày Tết"
+  },
+  {
+    "id": 127,
+    "category": "do_vat",
+    "question": "Cái gì có tai mà điếc?",
+    "answer": "Cái ấm"
+  },
+  {
+    "id": 128,
+    "category": "do_vat",
+    "question": "Đựng đầy một nhà mà không nặng?",
+    "answer": "Ánh sáng"
+  },
+  {
+    "id": 129,
+    "category": "do_vat",
+    "question": "Sáng thì sinh ra, tối thì chết đi. Là cái gì?",
+    "answer": "Bóng của mình"
+  },
+  {
+    "id": 130,
+    "category": "do_vat",
+    "question": "Càng vắt càng dài, càng xài càng ngắn. Là cái gì?",
+    "answer": "Cuộn chỉ"
+  },
+  {
+    "id": 131,
+    "category": "do_vat",
+    "question": "Cái gì không mượn mà phải trả?",
+    "answer": "Lời chào"
+  },
+  {
+    "id": 132,
+    "category": "do_vat",
+    "question": "Có một mẹ mà đẻ ra vạn con, con nào con nấy không chân không đầu?",
+    "answer": "Cái đó đơm cá"
+  },
+  {
+    "id": 133,
+    "category": "do_vat",
+    "question": "Cái gì chứa nhiều nước nhất mà không ướt?",
+    "answer": "Bản đồ"
+  },
+  {
+    "id": 134,
+    "category": "do_vat",
+    "question": "Cái gì có lưỡi, có sống lưng mà không phải con dao?",
+    "answer": "Quyển sách"
+  },
+  {
+    "id": 135,
+    "category": "do_vat",
+    "question": "Có đầu không có cổ, có mắt không có mày, có lưỡi không có miệng?",
+    "answer": "Cái búa"
+  },
+  {
+    "id": 136,
+    "category": "do_vat",
+    "question": "Cái gì đi thì nằm, đứng cũng nằm, nhưng nằm thì lại đứng?",
+    "answer": "Bàn chân"
+  },
+  {
+    "id": 137,
+    "category": "do_vat",
+    "question": "Cái gì không chân không tay mà hay mở cửa?",
+    "answer": "Chìa khóa"
+  },
+  {
+    "id": 138,
+    "category": "do_vat",
+    "question": "Cái gì đánh cha, đánh mẹ, đánh anh, đánh chị, đánh em?",
+    "answer": "Bàn chải đánh răng"
+  },
+  {
+    "id": 139,
+    "category": "do_vat",
+    "question": "Cái gì bé bằng cái vung, vùng xuống ao, đào không thấy?",
+    "answer": "Mặt trăng"
+  },
+  {
+    "id": 140,
+    "category": "do_vat",
+    "question": "Một mẹ mà đẻ trăm con, đứa nào đứa nấy vuông tròn như nhau?",
+    "answer": "Cái khuôn làm bánh"
+  },
+  {
+    "id": 141,
+    "category": "do_vat",
+    "question": "Thân em thì nhỏ, mà có nhiều tai, hễ ai đi xa, đều mang em theo?",
+    "answer": "Cái vali"
+  },
+  {
+    "id": 142,
+    "category": "do_vat",
+    "question": "Cái gì có một lưỡi cày, đi đâu cũng phải vác vai đi cùng?",
+    "answer": "Cái cuốc"
+  },
+  {
+    "id": 143,
+    "category": "do_vat",
+    "question": "Thân tròn vành vạnh, có cái lỗ giữa, xe cộ muốn qua, phải đi trên mình?",
+    "answer": "Cái lốp xe"
+  },
+  {
+    "id": 144,
+    "category": "do_vat",
+    "question": "Cái gì có một gộc mà đẻ ra trăm rễ?",
+    "answer": "Cái chổi tre"
+  },
+  {
+    "id": 145,
+    "category": "do_vat",
+    "question": "Cái gì có một lỗ mà thông vạn nẻo?",
+    "answer": "Cái la bàn"
+  },
+  {
+    "id": 146,
+    "category": "do_vat",
+    "question": "Cái gì đen như than, dùng để viết chữ?",
+    "answer": "Cây bút chì"
+  },
+  {
+    "id": 147,
+    "category": "do_vat",
+    "question": "Cái gì chiếu sáng ban đêm, giúp em học bài?",
+    "answer": "Cái đèn"
+  },
+  {
+    "id": 148,
+    "category": "do_vat",
+    "question": "Cái gì để che mưa che nắng, có một chân mà đứng vững?",
+    "answer": "Cái ô (dù)"
+  },
+  {
+    "id": 149,
+    "category": "do_vat",
+    "question": "Cái gì dùng để nấu cơm, bụng to miệng nhỏ?",
+    "answer": "Cái nồi cơm điện"
+  },
+  {
+    "id": 150,
+    "category": "do_vat",
+    "question": "Có nhiều cửa sổ, nhưng không có phòng nào. Là cái gì?",
+    "answer": "Máy vi tính (Windows)"
+  },
+  {
+    "id": 151,
+    "category": "tet",
+    "question": "Cái gì luôn đi đến mà không bao giờ đến nơi?",
+    "answer": "Ngày mai"
+  },
+  {
+    "id": 152,
+    "category": "tet",
+    "question": "Bánh gì vuông vức, gói bằng lá dong, bên trong nhân đỗ, thịt mỡ hành thơm?",
+    "answer": "Bánh chưng"
+  },
+  {
+    "id": 153,
+    "category": "tet",
+    "question": "Cũng là bánh Tết, thân dài hình ống, cũng nhân đỗ xanh, thịt mỡ thơm lừng? (Miền Nam hay có)",
+    "answer": "Bánh tét"
+  },
+  {
+    "id": 154,
+    "category": "tet",
+    "question": "Hoa gì sắc thắm màu vàng, cánh mỏng manh báo xuân sang khắp nhà? (Phương Nam hay có)",
+    "answer": "Hoa mai"
+  },
+  {
+    "id": 155,
+    "category": "tet",
+    "question": "Cành khẳng khiu, hoa sắc hồng tươi, thấy hoa là thấy Tết cười ngoài Bắc?",
+    "answer": "Hoa đào"
+  },
+  {
+    "id": 156,
+    "category": "tet",
+    "question": "Vỏ xanh ruột đỏ, hạt đen nhánh, ăn vào mát ruột, đón Tết ai cũng trưng?",
+    "answer": "Quả dưa hấu"
+  },
+  {
+    "id": 157,
+    "category": "tet",
+    "question": "Phong bao nho nhỏ, sắc đỏ tươi son, trao tay đầu năm, chúc mừng tuổi mới?",
+    "answer": "Bao lì xì"
+  },
+  {
+    "id": 158,
+    "category": "tet",
+    "question": "Cây gì nho nhỏ, quả vàng lúc lỉu, tượng trưng sung túc, chưng trong nhà ngày xuân?",
+    "answer": "Cây quất (tắc)"
+  },
+  {
+    "id": 159,
+    "category": "tet",
+    "question": "Ai người đầu tiên bước vào nhà, mang theo may mắn cho cả một năm?",
+    "answer": "Người xông đất"
+  },
+  {
+    "id": 160,
+    "category": "tet",
+    "question": "Đầu sư tử, mình vải thêu, trống chiêng rộn rã, múa vui đầu năm?",
+    "answer": "Múa lân"
+  },
+  {
+    "id": 161,
+    "category": "tet",
+    "question": "Xác vương đầy đất, ruột nổ vang trời, báo hiệu xuân tới, nhà nhà vui tươi?",
+    "answer": "Pháo Tết"
+  },
+  {
+    "id": 162,
+    "category": "tet",
+    "question": "Giấy đỏ, mực tàu, chữ như phượng múa rồng bay, treo hai bên cửa đón xuân vào nhà?",
+    "answer": "Câu đối đỏ"
+  },
+  {
+    "id": 163,
+    "category": "tet",
+    "question": "Cây tre cao vút trước nhà, đuổi ma trừ quỷ, đón ông bà về ăn Tết?",
+    "answer": "Cây nêu"
+  },
+  {
+    "id": 164,
+    "category": "tet",
+    "question": "Không phải kẹo, chẳng phải bánh, đủ vị chua cay ngọt lành, để trong khay mời khách ngày xuân?",
+    "answer": "Mứt Tết"
+  },
+  {
+    "id": 165,
+    "category": "tet",
+    "question": "Mình trắng nõn nà, ngâm trong nước mắm, ăn cùng bánh chưng, vị chua giòn tan?",
+    "answer": "Củ kiệu"
+  },
+  {
+    "id": 166,
+    "category": "tet",
+    "question": "Mùa gì ấm áp, cây cối đâm chồi, trăm hoa đua nở, mọi người sum vầy?",
+    "answer": "Mùa xuân"
+  },
+  {
+    "id": 167,
+    "category": "tet",
+    "question": "Khoảnh khắc thiêng liêng tiễn năm cũ đi, đón năm mới đến là gì?",
+    "answer": "Giao thừa"
+  },
+  {
+    "id": 168,
+    "category": "tet",
+    "question": "Món gì thịt lợn thái to, kho chung với trứng, nước màu nâu nâu?",
+    "answer": "Thịt kho hột vịt (thịt kho tàu)"
+  },
+  {
+    "id": 169,
+    "category": "tet",
+    "question": "Đầu năm đi lễ cầu may, mong cho gia đạo một năm an bình?",
+    "answer": "Đi chùa"
+  },
+  {
+    "id": 170,
+    "category": "tet",
+    "question": "Cuối năm dọn dẹp cửa nhà, để cho sạch sẽ, tinh tươm đón chào năm mới?",
+    "answer": "Dọn nhà"
+  },
+  {
+    "id": 171,
+    "category": "tet",
+    "question": "Chẳng phải cua, cũng chẳng phải tôm, mà bò lổm ngổm trên mâm cỗ Tết?",
+    "answer": "Con gà luộc"
+  },
+  {
+    "id": 172,
+    "category": "tet",
+    "question": "Tháng mấy có Tết Trung thu, tháng mấy có Tết các cụ ông bà?",
+    "answer": "Tháng Tám (Tết Trung thu), tháng Một (Tết Nguyên Đán)"
+  },
+  {
+    "id": 173,
+    "category": "tet",
+    "question": "Cứ mỗi năm lại một tên, mười hai con vật thay phiên giữ nhà?",
+    "answer": "12 con giáp"
+  },
+  {
+    "id": 174,
+    "category": "tet",
+    "question": "Nhà nhà bày biện đủ đầy, nào hoa, nào quả, nào mâm ngũ trần?",
+    "answer": "Mâm ngũ quả"
+  },
+  {
+    "id": 175,
+    "category": "tet",
+    "question": "Cứ đến 23 tháng Chạp, ông bà lại cưỡi cá chép lên trời?",
+    "answer": "Ông Táo (Táo quân)"
+  },
+  {
+    "id": 176,
+    "category": "tet",
+    "question": "Món gì làm từ giò heo, ninh cùng măng khô, thơm lừng góc bếp?",
+    "answer": "Canh măng"
+  },
+  {
+    "id": 177,
+    "category": "tet",
+    "question": "Hành động đi thăm hỏi, chúc tụng họ hàng, bạn bè đầu năm gọi là gì?",
+    "answer": "Chúc Tết"
+  },
+  {
+    "id": 178,
+    "category": "tet",
+    "question": "Đêm ba mươi pháo nổ đùng đùng, sáng mùng một mặt mày lấm lem?",
+    "answer": "Bánh pháo"
+  },
+  {
+    "id": 179,
+    "category": "tet",
+    "question": "Con gì về vào dịp Tết, không ai thấy hình, chỉ nghe thấy tên?",
+    "answer": "Con khướu (chúc Tết)"
+  },
+  {
+    "id": 180,
+    "category": "tet",
+    "question": "Cây gì không trái không hoa, Tết đến mọi nhà đều muốn có tôi?",
+    "answer": "Cây tiền (tiền tài, lộc)"
+  },
+  {
+    "id": 181,
+    "category": "tet",
+    "question": "Quả gì tên gọi nghe thật đủ đầy, cầu chúc cho một năm không thiếu thốn?",
+    "answer": "Quả sung, quả dừa, quả đu đủ (cầu sung vừa đủ xài)"
+  },
+  {
+    "id": 182,
+    "category": "tet",
+    "question": "Cái gì đỏ đỏ xinh xinh, bên trong đựng những lời chúc an lành?",
+    "answer": "Thiệp chúc Tết"
+  },
+  {
+    "id": 183,
+    "category": "tet",
+    "question": "Sáng mùng một cả nhà đi đâu, để tỏ lòng thành kính với ông bà tổ tiên?",
+    "answer": "Đi tảo mộ"
+  },
+  {
+    "id": 184,
+    "category": "tet",
+    "question": "Món gì làm từ gạo nếp, nấu trong nồi lớn, cả nhà quây quần?",
+    "answer": "Nấu bánh chưng"
+  },
+  {
+    "id": 185,
+    "category": "tet",
+    "question": "Cái gì lấp lánh trên trời, nở bung như hoa trong đêm giao thừa?",
+    "answer": "Pháo hoa"
+  },
+  {
+    "id": 186,
+    "category": "tet",
+    "question": "Tên một loài quả, lại là tên gọi mong ước một năm vừa vặn, ấm no?",
+    "answer": "Quả đủ (đu đủ)"
+  }
+]
