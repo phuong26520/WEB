@@ -8,7 +8,10 @@ const { startTikTokLiveBridge } = require('./tiktok-live-bridge.cjs');
 const configPath = process.env.LIVE_EXE_CONFIG || path.join(process.cwd(), 'live-exe-config.json');
 const readConfig = () => {
   try { return JSON.parse(fs.readFileSync(configPath, 'utf8')); }
-  catch { return {}; }
+  catch {
+    try { fs.writeFileSync(configPath, JSON.stringify({ account: '', host_name: '', relay_url: 'wss://henkeo.net/live/ws', producer_token: '', producer_id: `exe-${crypto.randomUUID()}` }, null, 2), 'utf8'); } catch {}
+    return {};
+  }
 };
 const config = readConfig();
 const normalize = value => String(value || '').trim().replace(/^@/, '').toLowerCase();
@@ -18,10 +21,15 @@ const producerToken = String(process.env.LIVE_PRODUCER_TOKEN || config.producer_
 const producerId = String(config.producer_id || process.env.LIVE_PRODUCER_ID || `exe-${crypto.randomUUID()}`).trim();
 const hostName = String(process.env.LIVE_HOST_NAME || config.host_name || '').trim();
 
-if (!account || !producerToken) {
-  console.error('EXE_CONFIG_ERROR: cần account và producer_token trong live-exe-config.json hoặc biến môi trường');
+const stopForConfig = () => {
+  console.error(`EXE_CONFIG_ERROR: hãy điền account và producer_token trong ${configPath}, rồi mở lại EXE.`);
+  if (process.stdin.isTTY && process.stdout.isTTY) {
+    process.stdout.write('Nhấn Enter để đóng cửa sổ...');
+    try { fs.readSync(0, Buffer.alloc(1), 0, 1, null); } catch {}
+  }
   process.exit(2);
-}
+};
+if (!account || !producerToken) stopForConfig();
 
 console.log(`[LIVE EXE] account=@${account} host=${hostName || '(chưa đặt)'} relay=${relayUrl}`);
 console.log('[LIVE EXE] mode=TikTok connector only; TTS/audio xử lý trên VPS');
