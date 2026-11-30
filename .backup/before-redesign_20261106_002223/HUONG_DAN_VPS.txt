@@ -1,0 +1,68 @@
+﻿CAI WEB HEN KEO TREN UBUNTU 24.04
+Dang nhap root trong MobaXterm. Copy tung khoi lenh theo thu tu.
+
+1. CAI NODE.JS 24
+
+apt update
+apt install -y curl ca-certificates ufw
+curl -fsSL https://deb.nodesource.com/setup_24.x -o /tmp/nodesource_setup.sh
+bash /tmp/nodesource_setup.sh
+apt install -y nodejs
+node -v
+
+Web khong can cai them thu vien npm.
+
+2. MO TUONG LUA
+Cho phep SSH truoc khi bat tuong lua de khong mat ket noi.
+
+ufw allow OpenSSH
+ufw allow 3000/tcp
+ufw enable
+ufw status
+
+Neu hoi xac nhan: nhap y roi Enter.
+Neu SSH cua ban dung cong khac 22, cho phep cong SSH do truoc khi ufw enable.
+
+3. KIEM TRA FILE DA UPLOAD
+
+cd /var/www/henkeo
+ls
+
+Trong thu muc nay phai co server.js, backend.js, index.html va cac file web.
+Neu file nam trong thu muc con, cd vao dung thu muc chua server.js.
+
+4. CHAY THU
+
+node server.js
+
+Mo tren trinh duyet:
+http://103.195.236.79:3000
+
+Sau khi chay thanh cong: bam Ctrl+C de dung, roi lam buoc 5.
+
+5. CHAY LIEN TUC KHI DONG MOBAXTERM
+
+npm install -g pm2
+cd /var/www/henkeo
+pm2 start server.js --name henkeo
+pm2 startup
+pm2 save
+
+Neu pm2 startup in ra lenh can chay them, copy chay lenh do roi chay pm2 save.
+
+6. XEM TRANG THAI / LOI
+
+pm2 status
+pm2 logs henkeo --lines 30
+
+Bam Ctrl+C de thoat man hinh logs, web van chay.
+
+7. SAU KHI UPLOAD BAN CAP NHAT
+
+pm2 restart henkeo
+
+Khong ghi de thu muc data va uploads neu muon giu du lieu tren VPS.
+
+NEU KHONG VAO DUOC WEB
+Kiem tra tuong lua tren trang quan ly nha cung cap VPS: cho phep TCP 3000.
+Truy cap dung http://103.195.236.79:3000 (chua phai https).

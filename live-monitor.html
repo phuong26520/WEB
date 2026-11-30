@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Monitor — Hẹn Kèo</title><link rel="stylesheet" href="live-monitor.css">
+</head>
+<body>
+<header class="top"><a href="/" class="brand">hẹn kèo<span>.</span></a><a href="/" class="back">← Về trang chính</a></header>
+<main class="wrap">
+  <section class="hero"><div><p class="eyebrow">TIKTOK LIVE ALERTS</p><h1>Live Monitor</h1><p class="muted">Quan sát trực tiếp cùng dữ liệu đang gửi tới Android.</p></div><div id="relayBadge" class="badge off">● Chưa kết nối</div></section>
+  <section class="grid stats">
+    <article class="card stat"><span>Trạng thái LIVE</span><strong id="liveState">Chưa xác định</strong><small id="livePhase">Chưa kết nối relay</small></article>
+    <article class="card stat"><span>Người xem</span><strong id="viewerCount">--</strong><small id="roomId">Room: --</small></article>
+    <article class="card stat"><span>Event đã nhận</span><strong id="eventCount">0</strong><small id="lastEvent">Chưa có event</small></article>
+  </section>
+  <section class="card settings">
+    <div class="section-head"><div><h2>Kết nối</h2><p class="muted">Dùng cùng relay và account với Android để quan sát song song.</p></div><span id="connectionText" class="muted">Đã dừng</span></div>
+    <div class="form-grid"><label>Tên tài khoản TikTok LIVE<input id="account" value="phzg999" placeholder="Ví dụ: phzg999" autocomplete="username"></label><label>Tên chủ phòng<input id="hostName" value="Dorami" placeholder="Ví dụ: Dorami" autocomplete="nickname"></label></div>
+    <p class="muted">Relay và đường dẫn WebSocket đã được cấu hình cố định. Tên chủ phòng dùng để ghép vào các câu cảm ơn gửi sang Android.</p>
+    <div class="actions"><button id="connect" class="primary">Kiểm tra LIVE</button><button id="disconnect" class="secondary" disabled>Ngắt kết nối</button><button id="clear" class="ghost">Xóa dữ liệu hiển thị</button></div>
+    <div class="chat-send"><strong>Gửi câu tùy chỉnh tới Android</strong><div><input id="customMessage" placeholder="Nhập câu muốn đọc..." maxlength="300"><button id="sendCustom" class="primary">Gửi</button></div><small class="muted">Nhấn Enter để gửi</small></div><div class="quick-actions"><strong>Câu cảm ơn</strong><button data-quick="Cảm ơn bạn nha.">Cảm ơn bạn</button><button data-quick="Chào bạn đến với live của Dorami.">Chào mừng</button><button data-quick="Cảm ơn bạn đã tặng quà cho Dorami.">Cảm ơn quà</button><button data-quick="Cảm ơn bạn đã thả tim cho Dorami.">Cảm ơn tim</button><button data-quick="Cảm ơn bạn đã follow Dorami.">Cảm ơn follow</button><strong class="quick-group-title">Câu phản hồi</strong><button data-quick="Ô kê con dê.">Ô kê con dê</button><button data-quick="Đúng gòi bạn ơi.">Đúng gòi bạn ơi</button><button data-quick="Ô tờ ô, nờ ô nô.">Ô tờ ô, nờ ô nô</button><button data-quick="Không nhé.">Không nhé</button><button data-quick="Hahaha.">Hahaha</button><button data-quick="Huhuhu.">Huhuhu</button><button data-quick="Ông cố ơi.">Ông cố ơi</button></div>
+    <p id="error" class="error" hidden></p>
+  </section>
+  <section class="grid panels">
+    <article class="card"><div class="section-head"><h2>Lịch sử LIVE</h2><span id="eventFilter" class="muted">100 dòng gần nhất</span></div><div id="giftPreview" class="gift-preview" hidden><img id="giftIcon" alt="Icon quà LIVE"><span id="giftLabel"></span></div><div id="events" class="log empty">Chưa nhận event LIVE</div></article>
+    <article class="card"><div class="section-head"><h2>Nhật ký kết nối</h2><span class="muted">80 dòng gần nhất</span></div><div id="logs" class="log empty">Chưa có nhật ký</div></article>
+  </section>
+</main>
+<script src="live-monitor.js"></script>
+</body></html>

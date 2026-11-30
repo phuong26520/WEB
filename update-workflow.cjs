@@ -1,0 +1,41 @@
+﻿const fs=require('node:fs');
+function edit(file,fn){const old=fs.readFileSync(file,'utf8');fs.writeFileSync(file,fn(old),'utf8')}
+edit('backend.js',s=>{
+s=s.replace('email TEXT NOT NULL UNIQUE','username TEXT NOT NULL UNIQUE');
+const marker=' function transaction(fn)';
+s=s.replace(marker,` /* Preserve existing account IDs, passwords and sessions when migrating email logins. */
+ const userColumns=all('PRAGMA table_info(users)').map(c=>c.name);
+ if(userColumns.includes('email'))db.exec('ALTER TABLE users RENAME COLUMN email TO username');
+ db.exec('BEGIN IMMEDIATE');try{for(const u of all('SELECT id,username FROM users')){const lower=u.username.toLowerCase();if(/^[a-z0-9][a-z0-9_.]{2,31}$/.test(lower)&&!get('SELECT id FROM users WHERE lower(username)=? AND id<>?',lower,u.id)){if(lower!==u.username)run('UPDATE users SET username=? WHERE id=?',lower,u.id);continue}let base=u.username.split('@')[0].toLowerCase().replace(/[^a-z0-9_.]/g,'').replace(/^[^a-z0-9]+/,'').slice(0,23);if(base.length<3)base='sv'+u.id.replace(/-/g,'').slice(0,10);let candidate=base;let suffix=1;while(get('SELECT id FROM users WHERE lower(username)=? AND id<>?',candidate,u.id))candidate=base+'_'+suffix++;run('UPDATE users SET username=? WHERE id=?',candidate,u.id)}db.exec('CREATE UNIQUE INDEX IF NOT EXISTS users_username_nocase ON users(username COLLATE NOCASE)');db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}
+ db.exec(\x60CREATE TABLE IF NOT EXISTS event_requests(event_id TEXT NOT NULL REFERENCES events(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,status TEXT NOT NULL CHECK(status IN ('pending','approved','rejected')),updated_at INTEGER NOT NULL,PRIMARY KEY(event_id,user_id));CREATE INDEX IF NOT EXISTS requests_status ON event_requests(event_id,status);INSERT OR IGNORE INTO event_requests SELECT event_id,user_id,'approved',0 FROM event_members;\x60);
+ run('UPDATE events SET category=? WHERE category=?','Khác','Workshop');
+`+marker);
+s=s.replace('email:u.email','username:u.username');
+s=s.replace('ownerId:e.user_id','ownerId:e.user_id,requestStatus:u?get(\'SELECT status FROM event_requests WHERE event_id=? AND user_id=?\',e.id,u.id)?.status||null:null');
+s=s.replace('joined:u?all(',`requests:u?all('SELECT r.event_id AS eventId,r.user_id AS userId,r.status,r.updated_at AS updatedAt,u.name,u.username,u.age,u.gender,u.area,u.avatar FROM event_requests r JOIN events e ON e.id=r.event_id JOIN users u ON u.id=r.user_id WHERE e.user_id=? ORDER BY r.updated_at DESC',u.id):[],joined:u?all(`);
+s=s.replace("email=text(data.email,'email',254,true).toLowerCase();if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))fail('Email không hợp lệ.');", "username=text(data.username,'Username',32,true).toLowerCase();if(!/^[a-z0-9][a-z0-9_.]{2,31}$/.test(username))fail('Username cần 3–32 ký tự: chữ không dấu, số, dấu chấm hoặc gạch dưới; bắt đầu bằng chữ hoặc số.');");
+s=s.replaceAll('WHERE email=?','WHERE username=?').replaceAll(',email)',',username)').replaceAll('id,email,hash','id,username,hash').replaceAll('Email đã được đăng ký.','Username đã được đăng ký.').replaceAll('Email hoặc mật khẩu chưa đúng.','Username hoặc mật khẩu chưa đúng.');
+s=s.replaceAll("'Thể thao','Workshop'","'Thể thao','Nhậu','Khác'").replace("'Workshop':'photo-1455390582262-044cdead277a'","'Khác':'photo-1455390582262-044cdead277a','Nhậu':'photo-1513558161293-cdaf765edfd7'");
+const start=s.indexOf(' const action=p.match('),end=s.indexOf(" if(p==='/api/foods'",start);
+if(start<0||end<0)throw Error('Action markers missing');
+s=s.slice(0,start)+` const review=p.match(/^\\/api\\/events\\/([^/]+)\\/requests\\/([^/]+)$/);
+ if(review&&req.method==='PUT'){const d=await json(req);if(!['approve','reject'].includes(d.action))fail('Thao tác duyệt không hợp lệ.');transaction(()=>{const e=get('SELECT * FROM events WHERE id=?',review[1]);if(!e)fail('Kèo không tồn tại.',404);if(e.user_id!==u.id)fail('Chỉ người tạo được quản lý kèo này.',403);const r=get('SELECT status FROM event_requests WHERE event_id=? AND user_id=?',e.id,review[2]);if(!r)fail('Không tìm thấy đăng ký.',404);if(r.status!=='pending')fail('Đăng ký này đã được xử lý.',409);if(d.action==='approve'){if(get('SELECT COUNT(*) AS n FROM event_members WHERE event_id=?',e.id).n+1>=e.capacity)fail('Kèo đã đủ người.',409);run('INSERT INTO event_members VALUES(?,?)',e.id,review[2])}run('UPDATE event_requests SET status=?,updated_at=? WHERE event_id=? AND user_id=?',d.action==='approve'?'approved':'rejected',Date.now(),e.id,review[2])});send(res,200,{ok:true});return true}
+ const action=p.match(/^\\/api\\/events\\/([^/]+)\\/(join|save)$/);
+ if(action&&req.method==='PUT'){const d=await json(req);if(typeof d.active!=='boolean')fail('Trạng thái không hợp lệ.');transaction(()=>{const e=get('SELECT * FROM events WHERE id=?',action[1]);if(!e)fail('Kèo không tồn tại.',404);if(action[2]==='join'){if(e.user_id===u.id)fail('Bạn là người tạo kèo.');if(d.active){if(!e.user_id)fail('Đây là kèo minh họa. Hãy đăng ký kèo do người dùng tạo.');const existing=get('SELECT status FROM event_requests WHERE event_id=? AND user_id=?',e.id,u.id);if(existing&&['pending','approved'].includes(existing.status))return;if(get('SELECT COUNT(*) AS n FROM event_members WHERE event_id=?',e.id).n+1>=e.capacity)fail('Kèo đã đủ người.',409);run("INSERT INTO event_requests VALUES(?,?,'pending',?) ON CONFLICT(event_id,user_id) DO UPDATE SET status='pending',updated_at=excluded.updated_at",e.id,u.id,Date.now())}else{run('DELETE FROM event_members WHERE event_id=? AND user_id=?',e.id,u.id);run('DELETE FROM event_requests WHERE event_id=? AND user_id=?',e.id,u.id)}}else if(d.active)run('INSERT OR IGNORE INTO event_saves VALUES(?,?)',e.id,u.id);else run('DELETE FROM event_saves WHERE event_id=? AND user_id=?',e.id,u.id)});send(res,200,{ok:true});return true}
+`+s.slice(end);
+return s;
+});
+for(const file of ['app.js','nearby.js','index.html'])edit(file,s=>s.replaceAll('Workshop','Khác').replaceAll("'Thể thao','Khác'","'Thể thao','Nhậu','Khác'").replace('<option>Thể thao</option><option>Khác</option>','<option>Thể thao</option><option>Nhậu</option><option>Khác</option>'));
+edit('index.html',s=>s.replace('name="price" type="number" min="0" step="1000" placeholder="100000" required','name="price" type="text" inputmode="numeric" placeholder="Ví dụ: 100 → 100.000đ" required aria-describedby="event-price-help"').replace('placeholder="Ví dụ: 100 → 100.000đ" required aria-describedby="event-price-help"></label>','placeholder="Ví dụ: 100 → 100.000đ" required aria-describedby="event-price-help"><span class="helper" id="event-price-help">Nhập 100 = 100.000đ. Nhập 0 nếu miễn phí.</span></label>').replace('<script src="storage.js">','<script src="price.js"></script><script src="storage.js">'));
+edit('server.js',s=>s.replace("'/storage.js':'storage.js'","'/storage.js':'storage.js','/price.js':'price.js'"));
+edit('storage.js',s=>{
+s=s.replace("let serverUser=null,serverReady=false,authMode='login';","let serverUser=null,serverReady=false,authMode='login',serverRequests=[];");
+s=s.replace('serverUser=state.user;','serverUser=state.user;serverRequests=state.requests||[];');
+s=s.replace('<label>Email<input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="ban@example.com"></label>','<label>Username<input type="text" name="username" required autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_.]{2,31}" autocapitalize="none" spellcheck="false" placeholder="Ví dụ: vanhien_2026"><span class="helper">3–32 ký tự: chữ không dấu, số, dấu chấm hoặc gạch dưới.</span></label>');
+s=s.replace('esc(serverUser.email)','esc(serverUser.username)');
+s=s.replace("payload.date=new Date(payload.date).toISOString();","payload.date=new Date(payload.date).toISOString();payload.price=parseEventPrice(payload.price);");
+s=s.replace("mineTab='Đã tạo'","mineTab='Quản lý kèo'");
+s=s.replace("active=!(isJoin?joined:saved).includes(id)","active=isJoin?!['pending','approved'].includes(events.find(e=>e.id===id)?.requestStatus):!saved.includes(id)");
+s=s.replace("(active?'Đã tham gia kèo!':'Đã rời kèo.')","(active?'Đã gửi đăng ký. Chờ người tạo duyệt nhé!':'Đã hủy đăng ký / rời kèo.')");
+return s;
+});

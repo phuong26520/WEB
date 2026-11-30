@@ -1,0 +1,15 @@
+﻿const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const routes={'/dieu-khoan':'terms.html','/terms.html':'terms.html','/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/nearby.js':'nearby.js','/mobile.css':'mobile.css','/storage.js':'storage.js','/services.js':'services.js','/avatar-crop.js':'avatar-crop.js','/price.js':'price.js','/sw.js':'sw.js','/routes.js':'routes.js','/kham-pha':'index.html','/an-uong':'index.html','/keo-cua-toi':'index.html','/chat':'index.html','/toi':'index.html','/profile':'index.html','/admin':'admin.html','/admin/':'admin.html','/admin.js':'admin.js','/admin.css':'admin.css'};
+const config=require('./runtime-config').runtimeConfig(__dirname);
+const backend=require('./backend').createBackend(__dirname,{secureCookies:config.secureCookies});
+backend.maintainPosts();setInterval(()=>{try{backend.maintainPosts()}catch(e){console.error('Post maintenance failed',e.message)}},60000).unref();
+const clients=new Set();let revision=Date.now();let timer;
+for(const file of Object.values(routes)){fs.watch(path.join(__dirname,file),()=>{clearTimeout(timer);timer=setTimeout(()=>{revision=Date.now();for(const res of clients)res.write('data: '+revision+'\n\n')},150)})}
+const liveScript=`<script>(()=>{let current=null;const source=new EventSource('/__live');source.onmessage=e=>{if(current!==null&&current!==e.data)location.reload();current=e.data};})();</script>`;
+const server=http.createServer(async(req,res)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('X-Frame-Options','SAMEORIGIN');if(await backend.handle(req,res))return;const pathname=new URL(req.url,'http://localhost').pathname;if(pathname==='/__live'){res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});res.write('data: '+revision+'\n\n');clients.add(res);req.on('close',()=>clients.delete(res));return}const file=Object.hasOwn(routes,pathname)?routes[pathname]:null;if(!file){res.writeHead(404);res.end('Not found');return}fs.readFile(path.join(__dirname,file),(err,data)=>{if(err){res.writeHead(500);res.end('Unable to read file');return}res.writeHead(200,{'Cache-Control':'no-store','Content-Type':{'html':'text/html; charset=utf-8','css':'text/css; charset=utf-8','js':'text/javascript; charset=utf-8'}[file.split('.').pop()]});res.end(file.endsWith('.html')?data.toString('utf8').replace('</body>',liveScript+'</body>'):data)})});
+setInterval(()=>{for(const res of clients)res.write(': heartbeat\n\n')},20000).unref();
+server.listen(config.port,config.host,()=>{console.log('DATABASE: '+path.join(__dirname,'data','hen-keo.sqlite'));console.log('MODE: '+(config.isLocalDemo?'LOCAL DEMO':'DOMAIN'));console.log('LIVE: '+config.publicOrigin);if(config.isLocalDemo)for(const list of Object.values(os.networkInterfaces()))for(const net of list||[])if(net.family==='IPv4'&&!net.internal)console.log('Android (same Wi-Fi): http://'+net.address+':3000')});
+
+
+
+

@@ -1,0 +1,15 @@
+{
+    "name": "hen-keo",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "start": "node server.js",
+        "test:tiktok": "node test-tiktok-live.cjs https://www.tiktok.com/@phzg999/live",
+        "check": "node --check app.js && node --check nearby.js && node --check storage.js && node --check backend.js && node --check server.js && node --check admin.js && node --check price.js",
+        "test": "node --test backend.test.js price.test.js admin.test.js refresh.test.js recovery.test.js runtime-config.test.js session.test.js image-cache.test.js chat.test.js social-notifications.test.js telegram.test.js"
+    },
+    "dependencies": {
+        "node-gtts": "^2.0.2",
+        "tiktok-live-connector": "^2.5.0"
+    }
+}

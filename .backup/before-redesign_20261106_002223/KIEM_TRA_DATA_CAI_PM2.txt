@@ -1,0 +1,56 @@
+﻿KIEM TRA DATABASE VA CAI PM2 TREN VPS
+Thu muc web: /root/henkeo
+Tuong lua da mo dung, khong can cai lai.
+
+LUU Y
+Neu node server dang chay, bam Ctrl+C de ve dau nhac root@...#.
+Khong xoa file hen-keo.sqlite-wal hoac hen-keo.sqlite-shm.
+File .sqlite 4096 bytes chua co nghia la mat du lieu; du lieu co the nam trong WAL.
+
+1. KIEM TRA SO TAI KHOAN
+Copy khoi nay vao MobaXterm:
+
+cd /root/henkeo
+node -e 'const {DatabaseSync}=require("node:sqlite");const db=new DatabaseSync("data/hen-keo.sqlite",{readOnly:true});console.log("So tai khoan:",db.prepare("SELECT COUNT(*) AS n FROM users").get().n);console.log(db.prepare("SELECT username,name FROM users LIMIT 10").all());db.close()'
+
+Gui ket qua de kiem tra database da dung chua.
+Lenh nay chi doc, khong xoa hay thay du lieu.
+
+2. CAI PM2 VA CHAY WEB LIEN TUC
+
+npm install -g pm2
+cd /root/henkeo
+pm2 start server.js --name henkeo
+pm2 startup
+pm2 save
+
+Neu pm2 startup in ra lenh can chay them, copy chay lenh do,
+sau do chay lai pm2 save.
+
+3. KIEM TRA TRANG THAI
+
+pm2 status
+pm2 logs henkeo --lines 30
+
+Bam Ctrl+C de thoat man hinh logs. Web van chay.
+
+4. DIA CHI WEB
+
+http://103.195.236.79:3000
+
+5. CAC LENH DUNG SAU NAY
+Dung web:
+
+pm2 stop henkeo
+
+Khoi dong lai sau khi upload code moi:
+
+pm2 restart henkeo
+
+Xem duong dan web dang chay:
+
+pm2 describe henkeo
+
+Khong chay them node server.js khi PM2 dang chay web,
+vi se trung cong 3000.
+Khong ghi de data va uploads khi chi cap nhat code.

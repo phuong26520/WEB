@@ -1,0 +1,17 @@
+'use strict';
+const fs = require('node:fs');
+const crypto = require('node:crypto');
+const path = require('node:path');
+const root = __dirname;
+const apk = path.join(root, 'live.apk');
+const metadataPath = path.join(root, 'live-version.json');
+if (!fs.existsSync(apk)) throw new Error(`APK missing: ${apk}`);
+const stat = fs.statSync(apk);
+const sha256 = crypto.createHash('sha256').update(fs.readFileSync(apk)).digest('hex');
+const metadata = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
+metadata.apk_sha256 = sha256;
+metadata.apk_size = stat.size;
+metadata.uploaded_at = new Date().toISOString();
+metadata.upload_status = 'STAGED_LOCAL_NOT_UPLOADED';
+fs.writeFileSync(metadataPath, JSON.stringify(metadata, null, 2) + '\n');
+console.log(JSON.stringify({ version_code: metadata.version_code, version_name: metadata.version_name, release_id: metadata.release_id, apk_sha256: sha256, apk_size: stat.size, status: metadata.upload_status }, null, 2));

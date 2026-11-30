@@ -1,0 +1,37 @@
+﻿KIEM TRA DATA VA FILE CONG KHAI TREN VPS
+
+Upload 2 file server.js va check-data.cjs vao /root/henkeo/.
+Khong ghi de data hoac uploads.
+
+Chay tren VPS:
+
+cd /root/henkeo
+node check-data.cjs
+
+Gui ket qua lenh nay de doi chieu so tai khoan, bai dang va duong dan database.
+Lenh chi doc database, khong tao database moi, khong in mat khau.
+May Windows hien tai co 6 tai khoan, 2 keo, 2 bai mon/thue lam.
+So luong co the thay doi neu ban tiep tuc dang bai.
+
+Neu chay bang PM2:
+
+pm2 describe henkeo
+pm2 restart henkeo
+
+Neu chay bang node server.js: bam Ctrl+C, sau do chay lai:
+
+cd /root/henkeo
+node server.js
+
+KIEM TRA CHAN FILE RIENG (chay khi web dang chay, o tab SSH khac)
+
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3000/backend.js
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3000/server.js
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3000/data/hen-keo.sqlite
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3000/data/hen-keo.sqlite-wal
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3000/.env
+
+Tat ca phai tra ve 404.
+JavaScript giao dien van can cong khai de trinh duyet chay web.
+Khong dat Nginx/Apache cong khai ca thu muc /root/henkeo.
+Neu dung Nginx, proxy sang Node thay vi phuc vu ca thu muc code.

@@ -1,0 +1,77 @@
+﻿HUONG DAN CHUYEN DU LIEU HEN KEO SANG VPS
+Thu muc code tren VPS: /root/henkeo
+
+1. KIEM TRA WEB DANG CHAY TU DAU
+Chay tren VPS:
+
+pm2 describe henkeo
+find /root -name 'hen-keo.sqlite*' -printf '%p | %s bytes\n'
+
+Xem dong script path cua PM2. Neu server.js nam trong /root/henkeo,
+database dung phai la /root/henkeo/data/hen-keo.sqlite.
+Web doc database theo thu muc chua backend.js, khong theo lenh cd.
+
+2. DUNG SERVER TREN MAY WINDOWS
+Trong cua so dang chay node server.js, bam Ctrl+C.
+Khong copy database khi server Windows van dang ghi du lieu.
+Neu co file hen-keo.sqlite-wal, du lieu moi co the con nam trong file nay.
+
+Thu muc nguon tren Windows:
+C:\Users\Public\Downloads\testcode\WEB_SET_KEO\data
+C:\Users\Public\Downloads\testcode\WEB_SET_KEO\uploads
+
+3. DUNG WEB VA SAO LUU DU LIEU HIEN CO TREN VPS
+Chay tren VPS:
+
+pm2 stop henkeo
+
+Chay khoi nay de sao luu ca database va anh, moi lan tao ten khac nhau:
+
+backup_dir="/root/henkeo-backup-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$backup_dir"
+cp -a /root/henkeo/data "$backup_dir/"
+cp -a /root/henkeo/uploads "$backup_dir/"
+printf 'Backup: %s\n' "$backup_dir"
+
+Chi tiep tuc khi sao luu thanh cong.
+Neu VPS da co user/bai moi, thay database se thay the cac du lieu do.
+Ban sao luu khong tu gop du lieu giua hai database.
+
+4. DOI TEN DATA CU TREN VPS DE TRANH TRON FILE WAL CU/MOI
+Trong khung SFTP ben trai MobaXterm, mo:
+
+/root/henkeo/
+
+Doi ten thu muc data hien tai thanh data-truoc-khi-chuyen.
+Neu ten nay da ton tai, dung ten khac. Khong ghi de ban sao cu.
+
+5. UPLOAD DU LIEU TU WINDOWS
+Chon Upload trong MobaXterm.
+Upload ca thu muc data tu Windows vao /root/henkeo/.
+Upload ca thu muc uploads tu Windows vao /root/henkeo/.
+Voi uploads, gop thu muc va giu lai cac anh cu tren VPS.
+
+Ket qua phai la:
+/root/henkeo/data/hen-keo.sqlite
+/root/henkeo/uploads/...
+
+KHONG de long thanh:
+/root/henkeo/WEB_SET_KEO/data/hen-keo.sqlite
+/root/henkeo/data/data/hen-keo.sqlite
+
+Neu thu muc data nguon con file -wal hoac -shm, upload nguyen ca thu muc
+sau khi da dung server Windows, khong tron voi file WAL cu cua VPS.
+
+6. CHAY LAI
+Chay tren VPS:
+
+ls -lh /root/henkeo/data/
+pm2 restart henkeo
+pm2 logs henkeo --lines 30
+
+Bam Ctrl+C de thoat man hinh logs. Web van chay.
+Tai lai trang va dang nhap bang tai khoan da tao tren may Windows.
+
+NEU VAN THAY BAI MAU / KHONG CO TAI KHOAN CU
+Gui ket qua buoc 1 de kiem tra PM2 co dang chay nham thu muc hay khong.
+Khong xoa database hoac thu muc uploads de thu lai.

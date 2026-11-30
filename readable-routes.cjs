@@ -1,0 +1,6 @@
+﻿const fs=require('fs');let s=fs.readFileSync('refresh.test.js','utf8');s=s.replace("source.slice(source.indexOf('/* Poll data every 30 seconds;'))","source.slice(source.indexOf('/* Poll data every 30 seconds;'),source.indexOf('/* Chrome notification permission'))");fs.writeFileSync('refresh.test.js',s);
+s=fs.readFileSync('app.js','utf8');s="function chatPage(){return '<div class=\"panel\">Đang tải trò chuyện...</div>'}\n"+s;fs.writeFileSync('app.js',s);
+for(const file of ['app.js','nearby.js','storage.js']){s=fs.readFileSync(file,'utf8').replaceAll('location.hash===','routeHash()===').replaceAll('location.hash!==','routeHash()!==').replaceAll('location.hash.slice','routeHash().slice');fs.writeFileSync(file,s)}
+s=fs.readFileSync('index.html','utf8').replace('<script src="app.js"></script>','<script src="routes.js"></script><script src="app.js"></script>');fs.writeFileSync('index.html',s);
+s=fs.readFileSync('server.js','utf8').replace("'/sw.js':'sw.js'","'/sw.js':'sw.js','/routes.js':'routes.js','/kham-pha':'index.html','/an-uong':'index.html','/keo-cua-toi':'index.html','/chat':'index.html','/toi':'index.html'");fs.writeFileSync('server.js',s);
+s=fs.readFileSync('sw.js','utf8').replace("'/#mine'","'/keo-cua-toi'");fs.writeFileSync('sw.js',s);

@@ -1,0 +1,5 @@
+﻿'use strict';
+function parseEventPrice(value){const source=String(value??'').trim();if(!source)throw Error('Vui lòng nhập chi phí dự kiến.');const explicit=/[đĐ₫]$/.test(source);const raw=source.replace(/[đĐ₫]$/,'').trim();if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+|\d{1,3}(?:,\d{3})+)$/.test(raw))throw Error('Nhập số tiền, ví dụ 100 hoặc 100,000đ.');let amount=Number(raw.replace(/[.,]/g,''));if(!explicit&&!/[.,]/.test(raw)&&amount>0&&amount<1000)amount*=1000;if(!Number.isSafeInteger(amount)||amount<0||amount>1e10)throw Error('Số tiền không hợp lệ.');return amount}
+function formatEventPrice(value){return Number(value).toLocaleString('en-US')+'đ'}
+function groupPriceInput(value,caret=String(value).length){const raw=String(value);const digitsBefore=raw.slice(0,caret).replace(/\D/g,'').length;const digits=raw.replace(/\D/g,'');const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,',');let position=0,count=0;while(position<formatted.length&&count<digitsBefore){if(/\d/.test(formatted[position]))count++;position++}return {value:formatted,caret:position}}
+if(typeof module!=='undefined')module.exports={parseEventPrice,formatEventPrice,groupPriceInput};
